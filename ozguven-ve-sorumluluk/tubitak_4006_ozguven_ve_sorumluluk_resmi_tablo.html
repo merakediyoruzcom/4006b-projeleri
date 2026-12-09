@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006 Başarılı Alt Proje Örnekleri Formatında — Özgüven ve Sorumluluk Projesi</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3e8ff;
+      color: #000;
+      font-size: 11.2pt;
+      line-height: 1.38;
+    }
+    .no-print {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #4c1d95;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 10pt;
+    }
+    .no-print button {
+      background: #f59e0b;
+      color: #000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px auto;
+      background: white;
+      padding: 14mm;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      page-break-after: always;
+    }
+    table.tubitak-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid #581c87;
+    }
+    table.tubitak-table td {
+      border: 1.5px solid #581c87;
+      padding: 9px 12px;
+      vertical-align: middle;
+      text-align: justify;
+    }
+    table.tubitak-table td.label-col {
+      width: 25%;
+      font-weight: bold;
+      text-align: left;
+      text-transform: uppercase;
+      background: #faf5ff;
+    }
+    .page-num {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 10.5pt;
+      font-weight: bold;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print { display: none; }
+      .page { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <strong>📘 TÜBİTAK Kılavuz Formatında Başvuru Tablosu:</strong> Sayfa 1: "Tasarım" Projesi Formatı | Sayfa 2: "Araştırma" Projesi Formatı
+    </div>
+    <button onclick="window.print()">🖨️ Yazdır / PDF Kaydet (Ctrl+P)</button>
+  </div>
+
+  <!-- SAYFA 1: TASARIM PROJESİ FORMATI (KILAVUZ SAYFA 2 KALIBI) -->
+  <div class="page" contenteditable="true">
+    <table class="tubitak-table">
+      <tr>
+        <td class="label-col">ÖĞRENCİ</td>
+        <td>[Öğrenci 1 Adı Soyadı]<br>[Öğrenci 2 Adı Soyadı]</td>
+      </tr>
+      <tr>
+        <td class="label-col">DANIŞMAN</td>
+        <td>[Rehber Öğretmen Adı Soyadı]</td>
+      </tr>
+      <tr>
+        <td class="label-col">ALT PROJE TÜRÜ</td>
+        <td>Tasarım</td>
+      </tr>
+      <tr>
+        <td class="label-col">ANA ALANI</td>
+        <td>Psikoloji / Sosyoloji</td>
+      </tr>
+      <tr>
+        <td class="label-col">TEMATİK KONUSU</td>
+        <td>Okul Dışı Öğrenme Ortamları *(veya STEAM / Değerler Eğitimi)*</td>
+      </tr>
+      <tr>
+        <td class="label-col">PROJE ADI</td>
+        <td>Yaparak Kazanılan Özgüven: Ödül ve Ceza Olmadan Öz-Yeterlilik Kazandıran Etkileşimli Ev İçi Sorumluluk Kiti Tasarımı</td>
+      </tr>
+      <tr>
+        <td class="label-col">AMAÇ</td>
+        <td>Çocuklarda ve gençlerde özgüven yalnızca sözel övgüyle değil, kendi yaşamının sorumluluğunu üstlenip "Ben başarabiliyorum" duygusunu (öz-yeterliliği) deneyimleyerek kazanılır. Projemizin amacı, ailelerin ödül-ceza ticaretine veya sürekli sorgulamaya başvurmadan çocuklarına yaş düzeyine uygun yaşam becerileri kazandırmalarını sağlayan silinebilir/etkileşimli "Kendi Hayatımın Kaptanıyım Sorumluluk Tablosu" ve "Aile Rehberlik Kiti" tasarlamaktır.</td>
+      </tr>
+      <tr>
+        <td class="label-col">YÖNTEM</td>
+        <td><strong>Problemi araştırma:</strong> Projemize başlamadan önce Bandura’nın Öz-Yeterlilik Kuramı incelenecek ve evde sorumluluk kazandırırken kullanılan dışsal ödül-ceza yöntemlerinin içsel motivasyona verdiği zararlar araştırılacaktır. <strong>Gereksinimleri belirleme:</strong> Farklı gelişim dönemlerindeki (3-5 yaş, 6-9 yaş, 10-13 yaş ve 14-18 yaş) çocuk ve gençlerin evde kendi çabalarıyla yapabilecekleri öz-bakım, sofra, çevre/geri dönüşüm ve düzen görevleri belirlenecektir. <strong>Olası çözümleri geliştirme:</strong> Klasik yıldız/ödül çizelgeleri yerine, hata yapma özgürlüğü tanıyan ve süreci "Pazar Söyleşisi" ile değerlendiren alternatif takip modelleri geliştirilecektir. <strong>En iyi çözümü seçme:</strong> 4 altın kurala (ödül/ceza yok, sorgulama yerine rehberlik, hata yapma özgürlüğü, Pazar değerlendirmesi) dayanan hem fiziksel (duvara/buzdolabına tutunan silinebilir şeffaf tablo ve görev kartları) hem de dijital bir "Öz-Yeterlilik ve Sorumluluk Kiti" tasarımına karar verilecektir. <strong>Prototip oluşturma/yapılandırma:</strong> Yaş gruplarına göre renk kodlu "Sorumluluk Matrisi Kartları", "Evin Geri Dönüşüm Sorumlusu Rozeti", "Sorgulama Değil Rehberlik İletişim Rehberi" ve haftalık silinebilir takip tablosu üretilecektir. <strong>Çözümleri test etme ve değerlendirme:</strong> Tasarlanan kit 30 gönüllü ailede 4 hafta boyunca uygulanacak; uygulama öncesi ve sonrasında "Öz-Yeterlilik ve Sorumluluk Gözlem Formu" ile tasarımın etkililiği test edilecektir.</td>
+      </tr>
+      <tr>
+        <td class="label-col">BEKLENEN SONUÇ</td>
+        <td>Okul dışı öğrenme ortamı olarak ev yaşamında uygulanacak bu tasarım sayesinde çocukların görevleri ödül beklentisi veya ceza korkusuyla değil, aileye katkı sağlama ve başarma duygusuyla içselleştirmeleri beklenmektedir. Dört haftalık uygulama sonunda ebeveynlerin "Yaptın mı? Hadi çabuk ol!" şeklindeki çatışmalı hatırlatma sıklığının azalacağı, çocukların kendi işlerini bağımsız başlatma ve özgüven puanlarının anlamlı düzeyde artacağı öngörülmektedir. Düşük maliyetli ve her evde kolayca uygulanabilir bu kitin tüm velilerimize yaygınlaştırılması hedeflenmektedir.</td>
+      </tr>
+    </table>
+    <div class="page-num">1</div>
+  </div>
+
+  <!-- SAYFA 2: ARAŞTIRMA PROJESİ FORMATI (KILAVUZ SAYFA 10 VE 18 KALIBI) -->
+  <div class="page" contenteditable="true">
+    <table class="tubitak-table">
+      <tr>
+        <td class="label-col">ÖĞRENCİ</td>
+        <td>[Öğrenci 1 Adı Soyadı]<br>[Öğrenci 2 Adı Soyadı]</td>
+      </tr>
+      <tr>
+        <td class="label-col">DANIŞMAN</td>
+        <td>[Rehber Öğretmen Adı Soyadı]</td>
+      </tr>
+      <tr>
+        <td class="label-col">ALT PROJE TÜRÜ</td>
+        <td>Araştırma</td>
+      </tr>
+      <tr>
+        <td class="label-col">ANA ALANI</td>
+        <td>Psikoloji / Sosyoloji</td>
+      </tr>
+      <tr>
+        <td class="label-col">TEMATİK KONUSU</td>
+        <td>Okul Dışı Öğrenme Ortamları *(veya Çevre ve Çevreyi Koruma)*</td>
+      </tr>
+      <tr>
+        <td class="label-col">PROJE ADI</td>
+        <td>Okul Dışı Öğrenme Ortamı Olarak Ev İçi Sorumluluk Matrisi Uygulamalarının Çocuklarda Özgüven ve Öz-Yeterlilik Gelişimine Etkisinin İncelenmesi</td>
+      </tr>
+      <tr>
+        <td class="label-col">AMAÇ</td>
+        <td>Günümüzde aşırı koruyucu ebeveyn tutumları nedeniyle çocuklara ev içinde yaşlarına uygun sorumluluklar verilmemekte ya da sorumluluklar ödül-ceza pazarlığına dönüştürülmektedir. Bu araştırmada, ödül ve ceza içermeyen yapılandırılmış "Ev İçi Sorumluluk ve Pazar Söyleşisi Modeli"nin çocukların öz-yeterlilik ("Ben başarabiliyorum") algısı ve bağımsız davranış sıklığı üzerindeki etkisini incelemek amaçlanmıştır.</td>
+      </tr>
+      <tr>
+        <td class="label-col">YÖNTEM</td>
+        <td>Projede "Ödül ve ceza olmadan, çocukla birlikte belirlenen ev içi sorumluluk uygulaması çocukların özgüven ve bağımsız sorumluluk düzeyini artırır mı?" sorusu üzerinden hareket edildi. Alanyazın taraması sonucunda "İçsel motivasyona dayalı düzenli ev içi sorumluluklar çocuğun öz-yeterlilik puanını artırır." hipotezi oluşturuldu. Araştırma ön test-son test yarı deneysel desen ile yürütülecektir. Çalışma grubunu okulumuz öğrencilerinin 3-5 yaş, 6-9 yaş ve 10-14 yaş grubunda kardeşi bulunan 30 gönüllü aile oluşturmaktadır. Uygulama öncesinde ailelere "Çocuk Öz-Yeterlilik ve Sorumluluk Gözlem Ölçeği" (Ön Test) uygulanacaktır. Ardından ailelere 4 altın kural eğitimi verilerek yaş grubuna uygun sorumluluk tablosu (öz-bakım, sofra düzeni, evin geri dönüşüm sorumluluğu) 4 hafta boyunca evde uygulanacak ve her Pazar günü aile içi değerlendirme söyleşisi yapılacaktır. Dört hafta sonunda aynı ölçek (Son Test) tekrar uygulanarak ön test ve son test puan ortalamaları elektronik tablolama programında karşılaştırılacak ve raporlaştırılacaktır.</td>
+      </tr>
+      <tr>
+        <td class="label-col">BEKLENEN SONUÇ</td>
+        <td>Araştırma sonucunda, karar sürecine dahil edilen ve hata yapma özgürlüğü tanınan çocukların ilk haftalarda hatırlatmayla yaptıkları öz-bakım ve ev içi görevleri dördüncü haftanın sonunda hatırlatmaya gerek kalmadan bağımsız olarak yerine getirmeleri beklenmektedir. Ön test ve son test karşılaştırmalarında çocukların "Ben kendi işimi başarabiliyorum" (öz-yeterlilik) puanlarının yükselmesi, aile içi görev çatışmalarının ise azalması öngörülmektedir. Araştırma bulgularıyla hazırlanan "Yaş Gruplarına Göre Özgüven ve Sorumluluk Rehberi" fuar standında tüm veli ve ziyaretçilerle paylaşılacaktır.</td>
+      </tr>
+    </table>
+    <div class="page-num">2</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+Ogrenci_No;Sinif;Cinsiyet;Tahmini_Ekran_Suresi_Saat;Gercek_Ekran_Suresi_Saat;Tahmin_Farki_Saat;Ana_Kullanim_Alani;Empati_Puani_5_25;FOMO_Puani_3_15;Sinav_Kaygisi_Puani_4_20
+1;9;Kız;2,0;3,5;1,5;Sosyal Medya;20;8;11
+2;9;Erkek;3,0;5,5;2,5;Oyun;13;12;16
+3;10;Kız;2,5;4,8;2,3;Sosyal Medya;15;13;17
+4;10;Erkek;1,5;2,0;0,5;Eğitim;23;5;7
+5;11;Kız;3,5;6,2;2,7;Sosyal Medya;12;14;19
+6;11;Erkek;2,0;2,5;0,5;Mesajlaşma;21;6;9
+7;12;Kız;2,5;5,0;2,5;Sosyal Medya;14;13;18
+8;12;Erkek;4,0;6,8;2,8;Oyun;11;14;19
+9;10;Kız;1,0;1,5;0,5;Eğitim;24;4;6
+10;11;Erkek;3,0;4,5;1,5;Sosyal Medya;16;11;15

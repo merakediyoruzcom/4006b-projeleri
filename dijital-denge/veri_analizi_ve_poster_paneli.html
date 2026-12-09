@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Veri Analizi, Korelasyon Hesaplayıcı ve Poster Grafikleri</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    .header p {
+      margin: 4px 0 0 0;
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: opacity 0.15s;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .btn-primary { background: #10b981; color: white; }
+    .btn-secondary { background: #ffffff; color: #1e3a8a; }
+    .btn-danger { background: #ef4444; color: white; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border-top: 4px solid #2563eb;
+    }
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .stat-card .value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 2px 0;
+    }
+    .stat-card .sub {
+      font-size: 0.8rem;
+      color: #475569;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+      color: #1e3a8a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .entry-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .entry-form label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .entry-form input, .entry-form select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 850px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    canvas {
+      width: 100%;
+      height: 270px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    th {
+      background: #f8fafc;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .report-box {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>📊 TÜBİTAK 4006-B Veri Analizi, Korelasyon ve Poster Grafikleri Paneli</h1>
+        <p>Anket verilerini girin; ortalama, standart sapma, Pearson korelasyon (r) ve poster grafiklerini otomatik oluşturun.</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" onclick="loadSampleData()">🔄 Örnek Veri Yükle (Demo)</button>
+        <button class="btn-primary" onclick="exportToCSV()">📥 Excel (CSV) Olarak İndir</button>
+        <button class="btn-secondary" onclick="window.print()">🖨️ Grafikleri / Raporu Yazdır</button>
+        <button class="btn-danger" onclick="clearAllData()">🗑️ Tabloyu Temizle</button>
+      </div>
+    </div>
+
+    <!-- ÖZET İSTATİSTİK KARTLARI -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Katılımcı Sayısı (N)</div>
+        <div class="value" id="statN">0</div>
+        <div class="sub">Gönüllü öğrenci örneklemi</div>
+      </div>
+      <div class="stat-card" style="border-top-color: #f59e0b;">
+        <div class="label">Tahmin vs Gerçek Süre</div>
+        <div class="value" id="statScreenDiff">0.0 sa</div>
+        <div class="sub" id="statScreenSub">Tahmin: 0s | Gerçek: 0s</div>
+      </div>
+      <div class="stat-card" style="border-top-color: #ef4444;">
+        <div class="label">Ekran Süresi ↔ Empati (r)</div>
+        <div class="value" id="statCorrEmp">0.00</div>
+        <div class="sub" id="statCorrEmpText">Pearson Korelasyon Katsayısı</div>
+      </div>
+      <div class="stat-card" style="border-top-color: #8b5cf6;">
+        <div class="label">FOMO ↔ Sınav Kaygısı (r)</div>
+        <div class="value" id="statCorrFomo">0.00</div>
+        <div class="sub" id="statCorrFomoText">Pearson Korelasyon Katsayısı</div>
+      </div>
+    </div>
+
+    <!-- YENİ ANKET VERİSİ EKLEME FORMU -->
+    <div class="card">
+      <h2>➕ Yeni Öğrenci Anket Verisi Ekle</h2>
+      <div class="entry-form">
+        <div>
+          <label>Sınıf</label>
+          <select id="inGrade">
+            <option value="9">9. Sınıf</option>
+            <option value="10">10. Sınıf</option>
+            <option value="11">11. Sınıf</option>
+            <option value="12">12. Sınıf</option>
+            <option value="5">5. Sınıf</option>
+            <option value="6">6. Sınıf</option>
+            <option value="7">7. Sınıf</option>
+            <option value="8">8. Sınıf</option>
+          </select>
+        </div>
+        <div>
+          <label>Cinsiyet</label>
+          <select id="inGender">
+            <option value="Kız">Kız</option>
+            <option value="Erkek">Erkek</option>
+          </select>
+        </div>
+        <div>
+          <label>Tahmini Süre (Saat)</label>
+          <input type="number" step="0.5" min="0" max="18" id="inEst" value="2.5">
+        </div>
+        <div>
+          <label>Gerçek Süre (Saat)</label>
+          <input type="number" step="0.5" min="0" max="18" id="inReal" value="4.5">
+        </div>
+        <div>
+          <label>En Çok Kullanılan Alan</label>
+          <select id="inApp">
+            <option value="Sosyal Medya">Sosyal Medya / Video</option>
+            <option value="Oyun">Mobil Oyun</option>
+            <option value="Mesajlaşma">Mesajlaşma</option>
+            <option value="Eğitim">Eğitim / Araştırma</option>
+          </select>
+        </div>
+        <div>
+          <label>Empati Puanı (5-25)</label>
+          <input type="number" min="5" max="25" id="inEmp" value="15">
+        </div>
+        <div>
+          <label>FOMO Puanı (3-15)</label>
+          <input type="number" min="3" max="15" id="inFomo" value="11">
+        </div>
+        <div>
+          <label>Kaygı Puanı (4-20)</label>
+          <input type="number" min="4" max="20" id="inAnx" value="15">
+        </div>
+        <div>
+          <button class="btn-primary" style="width:100%; padding:9px;" onclick="addRow()">+ Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSTER GRAFİKLERİ -->
+    <div class="charts-grid">
+      <div class="card" style="margin-bottom:0;">
+        <h2>📈 Grafik 1: Ekran Süresi Gruplarına Göre Empati ve Kaygı Ortalamaları</h2>
+        <canvas id="barChart" width="540" height="270"></canvas>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>📉 Grafik 2: Tahmini vs. Gerçek Ekran Süresi ("Dijital Körlük" Analizi)</h2>
+        <canvas id="compChart" width="540" height="270"></canvas>
+      </div>
+    </div>
+
+    <!-- OTOMATİK BİLİMSEL BULGU METNİ (POSTERE KOPYALAMAK İÇİN) -->
+    <div class="card">
+      <h2>📝 Poster İçin Otomatik Bilimsel Bulgu ve Sonuç Paragrafı</h2>
+      <div class="report-box" id="autoReportText">
+        Veri girildiğinde posterinize doğrudan kopyalayabileceğiniz bilimsel bulgu yorumu burada otomatik üretilecektir.
+      </div>
+    </div>
+
+    <!-- VERİ TABLOSU -->
+    <div class="card">
+      <h2>📋 Öğrenci Veri Tablosu</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Sınıf</th>
+              <th>Cinsiyet</th>
+              <th>Tahmini Süre (Sa)</th>
+              <th>Gerçek Süre (Sa)</th>
+              <th>Fark (Sa)</th>
+              <th>Ana Kullanım</th>
+              <th>Empati (5-25)</th>
+              <th>FOMO (3-15)</th>
+              <th>Kaygı (4-20)</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rows = [];
+
+    const sampleRows = [
+      { grade: '9', gender: 'Kız', est: 2.0, real: 3.5, app: 'Sosyal Medya', emp: 20, fomo: 8, anx: 11 },
+      { grade: '9', gender: 'Erkek', est: 3.0, real: 5.5, app: 'Oyun', emp: 13, fomo: 12, anx: 16 },
+      { grade: '10', gender: 'Kız', est: 2.5, real: 4.8, app: 'Sosyal Medya', emp: 15, fomo: 13, anx: 17 },
+      { grade: '10', gender: 'Erkek', est: 1.5, real: 2.0, app: 'Eğitim', emp: 23, fomo: 5, anx: 7 },
+      { grade: '11', gender: 'Kız', est: 3.5, real: 6.2, app: 'Sosyal Medya', emp: 12, fomo: 14, anx: 19 },
+      { grade: '11', gender: 'Erkek', est: 2.0, real: 2.5, app: 'Mesajlaşma', emp: 21, fomo: 6, anx: 9 },
+      { grade: '12', gender: 'Kız', est: 2.5, real: 5.0, app: 'Sosyal Medya', emp: 14, fomo: 13, anx: 18 },
+      { grade: '12', gender: 'Erkek', est: 4.0, real: 6.8, app: 'Oyun', emp: 11, fomo: 14, anx: 19 },
+      { grade: '10', gender: 'Kız', est: 1.0, real: 1.5, app: 'Eğitim', emp: 24, fomo: 4, anx: 6 },
+      { grade: '11', gender: 'Erkek', est: 3.0, real: 4.5, app: 'Sosyal Medya', emp: 16, fomo: 11, anx: 15 }
+    ];
+
+    function mean(arr) {
+      if (!arr.length) return 0;
+      return arr.reduce((a, b) => a + b, 0) / arr.length;
+    }
+
+    function pearson(x, y) {
+      const n = x.length;
+      if (n < 2) return 0;
+      const mx = mean(x);
+      const my = mean(y);
+      let num = 0, dx2 = 0, dy2 = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = x[i] - mx;
+        const dy = y[i] - my;
+        num += dx * dy;
+        dx2 += dx * dx;
+        dy2 += dy * dy;
+      }
+      const den = Math.sqrt(dx2 * dy2);
+      return den === 0 ? 0 : num / den;
+    }
+
+    function addRow() {
+      const r = {
+        grade: document.getElementById('inGrade').value,
+        gender: document.getElementById('inGender').value,
+        est: parseFloat(document.getElementById('inEst').value) || 0,
+        real: parseFloat(document.getElementById('inReal').value) || 0,
+        app: document.getElementById('inApp').value,
+        emp: parseFloat(document.getElementById('inEmp').value) || 5,
+        fomo: parseFloat(document.getElementById('inFomo').value) || 3,
+        anx: parseFloat(document.getElementById('inAnx').value) || 4
+      };
+      rows.push(r);
+      saveAndRender();
+    }
+
+    function removeRow(idx) {
+      rows.splice(idx, 1);
+      saveAndRender();
+    }
+
+    function clearAllData() {
+      if (confirm('Tüm verileri silmek istediğinize emin misiniz?')) {
+        rows = [];
+        saveAndRender();
+      }
+    }
+
+    function loadSampleData() {
+      rows = JSON.parse(JSON.stringify(sampleRows));
+      saveAndRender();
+    }
+
+    function saveAndRender() {
+      localStorage.setItem('tubitak4006_rows', JSON.stringify(rows));
+      renderTable();
+      renderStatsAndCharts();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      rows.forEach((r, i) => {
+        const diff = (r.real - r.est).toFixed(1);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${r.grade}. Sınıf</td>
+          <td>${r.gender}</td>
+          <td>${r.est.toFixed(1)}</td>
+          <td><strong>${r.real.toFixed(1)}</strong></td>
+          <td style="color:${diff > 0 ? '#dc2626' : '#16a34a'}; font-weight:600;">${diff > 0 ? '+' + diff : diff}</td>
+          <td>${r.app}</td>
+          <td>${r.emp}</td>
+          <td>${r.fomo}</td>
+          <td>${r.anx}</td>
+          <td><button class="btn-danger" style="padding:4px 8px; font-size:0.75rem;" onclick="removeRow(${i})">Sil</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderStatsAndCharts() {
+      const n = rows.length;
+      document.getElementById('statN').textContent = n;
+      if (n === 0) {
+        document.getElementById('statScreenDiff').textContent = '0.0 sa';
+        document.getElementById('statScreenSub').textContent = 'Tahmin: 0s | Gerçek: 0s';
+        document.getElementById('statCorrEmp').textContent = '0.00';
+        document.getElementById('statCorrFomo').textContent = '0.00';
+        document.getElementById('autoReportText').textContent = 'Henüz veri bulunmuyor. Lütfen veri ekleyin veya "Örnek Veri Yükle" butonuna tıklayın.';
+        return;
+      }
+
+      const estArr = rows.map(r => r.est);
+      const realArr = rows.map(r => r.real);
+      const empArr = rows.map(r => r.emp);
+      const fomoArr = rows.map(r => r.fomo);
+      const anxArr = rows.map(r => r.anx);
+
+      const mEst = mean(estArr);
+      const mReal = mean(realArr);
+      const mDiff = mReal - mEst;
+      const rEmp = pearson(realArr, empArr);
+      const rFomo = pearson(fomoArr, anxArr);
+
+      document.getElementById('statScreenDiff').textContent = (mDiff >= 0 ? '+' : '') + mDiff.toFixed(1) + ' sa';
+      document.getElementById('statScreenSub').textContent = `Tahmin: ${mEst.toFixed(1)}s | Gerçek: ${mReal.toFixed(1)}s`;
+      document.getElementById('statCorrEmp').textContent = rEmp.toFixed(2);
+      document.getElementById('statCorrEmpText').textContent = rEmp < -0.3 ? 'Negatif anlamlı ilişki (Süre arttıkça empati azalıyor)' : 'Korelasyon katsayısı';
+      document.getElementById('statCorrFomo').textContent = rFomo.toFixed(2);
+      document.getElementById('statCorrFomoText').textContent = rFomo > 0.3 ? 'Pozitif anlamlı ilişki (FOMO arttıkça kaygı artıyor)' : 'Korelasyon katsayısı';
+
+      // Gruplara ayırma: Düşük (<3 saat), Orta (3-5 saat), Yüksek (>5 saat)
+      const low = rows.filter(r => r.real < 3);
+      const mid = rows.filter(r => r.real >= 3 && r.real <= 5);
+      const high = rows.filter(r => r.real > 5);
+
+      const lowEmp = mean(low.map(r => r.emp));
+      const midEmp = mean(mid.map(r => r.emp));
+      const highEmp = mean(high.map(r => r.emp));
+
+      const lowAnx = mean(low.map(r => r.anx));
+      const midAnx = mean(mid.map(r => r.anx));
+      const highAnx = mean(high.map(r => r.anx));
+
+      drawBarChart([
+        { label: '0-3 Saat (Düşük)', emp: lowEmp, anx: lowAnx },
+        { label: '3-5 Saat (Orta)', emp: midEmp, anx: midAnx },
+        { label: '5+ Saat (Yüksek)', emp: highEmp, anx: highAnx }
+      ]);
+
+      drawCompChart(mEst, mReal);
+
+      document.getElementById('autoReportText').innerHTML = `
+        <strong>BULGULAR ÖZETİ (Postere Yapıştırılabilir):</strong> Araştırmamıza katılan <strong>N=${n}</strong> öğrencinin kendi tahmin ettikleri günlük ekran süresi ortalaması <strong>${mEst.toFixed(1)} saat</strong> iken, telefon ayarlarından doğrulanan gerçek ekran süresi ortalaması <strong>${mReal.toFixed(1)} saat</strong> olarak tespit edilmiştir. Öğrenciler ekran başında geçirdikleri süreyi ortalama <strong>${mDiff.toFixed(1)} saat daha az</strong> tahmin etmektedir.<br><br>
+        Yapılan Pearson korelasyon analizi sonucunda; günlük gerçek ekran süresi ile yüz yüze empatik eğilim puanları arasında <strong>r = ${rEmp.toFixed(2)}</strong> düzeyinde negatif yönlü bir ilişki bulunmuştur (günlük ekran süresi 5 saatin üzerinde olan grupta empati ortalaması <strong>${highEmp.toFixed(1)}</strong> iken, 3 saatin altında olan grupta <strong>${lowEmp.toFixed(1)}</strong>'dir). Ayrıca sosyal medyada gelişmeleri kaçırma korkusu (FOMO) ile sınav ve odaklanma kaygısı arasında <strong>r = ${rFomo.toFixed(2)}</strong> düzeyinde pozitif yönlü güçlü bir ilişki saptanmıştır.
+      `;
+    }
+
+    function drawBarChart(groups) {
+      const canvas = document.getElementById('barChart');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const padLeft = 50, padBottom = 45, padTop = 30, padRight = 20;
+      const w = canvas.width - padLeft - padRight;
+      const h = canvas.height - padTop - padBottom;
+
+      // Eksenler
+      ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop);
+      ctx.lineTo(padLeft, padTop + h);
+      ctx.lineTo(padLeft + w, padTop + h);
+      ctx.stroke();
+
+      // Y ekseni 0..25
+      ctx.fillStyle = '#475569';
+      ctx.font = '11px Segoe UI';
+      for (let v = 0; v <= 25; v += 5) {
+        const y = padTop + h - (v / 25) * h;
+        ctx.fillText(v, padLeft - 24, y + 4);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + w, y);
+        ctx.stroke();
+      }
+
+      const groupWidth = w / groups.length;
+      groups.forEach((g, idx) => {
+        const xCenter = padLeft + idx * groupWidth + groupWidth / 2;
+        const barW = 34;
+
+        // Empati çubuğu (Mavi)
+        const empH = (g.emp / 25) * h;
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(xCenter - barW - 4, padTop + h - empH, barW, empH);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = 'bold 11px Segoe UI';
+        ctx.fillText(g.emp.toFixed(1), xCenter - barW - 2, padTop + h - empH - 6);
+
+        // Kaygı çubuğu (Turuncu/Kırmızı)
+        const anxH = (g.anx / 25) * h;
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(xCenter + 4, padTop + h - anxH, barW, anxH);
+        ctx.fillStyle = '#991b1b';
+        ctx.fillText(g.anx.toFixed(1), xCenter + 8, padTop + h - anxH - 6);
+
+        // Grup etiketi
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '12px Segoe UI';
+        ctx.fillText(g.label, xCenter - 45, padTop + h + 20);
+      });
+
+      // Lejant
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(padLeft + 20, 8, 12, 12);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '12px Segoe UI';
+      ctx.fillText('Empati Ortalaması (5-25)', padLeft + 38, 18);
+
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(padLeft + 210, 8, 12, 12);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('Sınav/Dikkat Kaygısı Ort. (4-20)', padLeft + 228, 18);
+    }
+
+    function drawCompChart(est, real) {
+      const canvas = document.getElementById('compChart');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const maxVal = Math.max(8, Math.ceil(Math.max(est, real) + 1));
+      const padLeft = 60, padBottom = 45, padTop = 35, padRight = 40;
+      const w = canvas.width - padLeft - padRight;
+      const h = canvas.height - padTop - padBottom;
+
+      ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop);
+      ctx.lineTo(padLeft, padTop + h);
+      ctx.lineTo(padLeft + w, padTop + h);
+      ctx.stroke();
+
+      const items = [
+        { label: 'Tahmini Ekran Süresi', val: est, color: '#f59e0b' },
+        { label: 'Gerçek Ekran Süresi (Ayarlar)', val: real, color: '#dc2626' }
+      ];
+
+      items.forEach((it, idx) => {
+        const x = padLeft + 70 + idx * 200;
+        const barW = 80;
+        const barH = (it.val / maxVal) * h;
+
+        ctx.fillStyle = it.color;
+        ctx.fillRect(x, padTop + h - barH, barW, barH);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 14px Segoe UI';
+        ctx.fillText(it.val.toFixed(1) + ' Saat', x + 10, padTop + h - barH - 8);
+
+        ctx.font = '12px Segoe UI';
+        ctx.fillText(it.label, x - 20, padTop + h + 22);
+      });
+    }
+
+    function exportToCSV() {
+      let csv = '\uFEFFOgrenci_No;Sinif;Cinsiyet;Tahmini_Ekran_Suresi;Gercek_Ekran_Suresi;Fark;Ana_Kullanim_Alani;Empati_Puani;FOMO_Puani;Sinav_Kaygisi_Puani\n';
+      rows.forEach((r, i) => {
+        const diff = (r.real - r.est).toFixed(1).replace('.', ',');
+        csv += `${i + 1};${r.grade};${r.gender};${String(r.est).replace('.', ',')};${String(r.real).replace('.', ',')};${diff};${r.app};${r.emp};${r.fomo};${r.anx}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tubitak_4006b_anket_verileri.csv';
+      a.click();
+    }
+
+    window.onload = () => {
+      const saved = localStorage.getItem('tubitak4006_rows');
+      if (saved) {
+        rows = JSON.parse(saved);
+        if (rows.length === 0) rows = JSON.parse(JSON.stringify(sampleRows));
+      } else {
+        rows = JSON.parse(JSON.stringify(sampleRows));
+      }
+      saveAndRender();
+    };
+  </script>
+</body>
+</html>

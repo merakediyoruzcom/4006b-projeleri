@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Dijital Meslek Karar Ağacı Prototipi & Kariyer Araştırma Analizi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #115e59, #0d9488);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 { margin: 0; font-size: 1.35rem; }
+    .header p { margin: 4px 0 0 0; opacity: 0.92; font-size: 0.9rem; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-white { background: white; color: #115e59; }
+    .btn-teal { background: #0d9488; color: white; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-red { background: #ef4444; color: white; }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+      color: #115e59;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    /* DİJİTAL KARAR AĞACI PROTOTİPİ */
+    .tree-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 850px) {
+      .tree-grid { grid-template-columns: 1fr; }
+    }
+    .q-block {
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .q-block label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .q-block select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .result-panel {
+      background: #f0fdfa;
+      border: 2px solid #5eead4;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .badge-riasec {
+      display: inline-block;
+      background: #0f766e;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* İSTATİSTİK KARTLARI */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border-top: 4px solid #0d9488;
+    }
+    .stat-card .label { font-size: 0.78rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .stat-card .value { font-size: 1.55rem; font-weight: 800; color: #0f172a; margin: 6px 0 2px 0; }
+    .stat-card .sub { font-size: 0.8rem; color: #475569; }
+
+    .entry-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .entry-form label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; }
+    .entry-form input, .entry-form select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 260px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      text-align: center;
+    }
+    th { background: #f8fafc; color: #115e59; }
+    .report-box {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>🧭 TÜBİTAK 4006-B Dijital Meslek Karar Ağacı Prototipi & Kariyer Araştırma Analizi</h1>
+        <p>Fuar standında ziyaretçilerin kendi 2030 mesleklerini keşfedeceği interaktif karar ağacı ve 100 öğrencilik korelasyon analizi</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn-white" onclick="loadSample()">🔄 Örnek Veri Yükle</button>
+        <button class="btn-amber" onclick="exportCSV()">📥 Excel (CSV) İndir</button>
+        <button class="btn-white" onclick="window.print()">🖨️ Raporu Yazdır</button>
+      </div>
+    </div>
+
+    <!-- ÜST BÖLÜM: TASARIM PROTOTİPİ (DİJİTAL MESLEK KARAR AĞACI) -->
+    <div class="card">
+      <h2>🚀 Canlı Tasarım Prototipi: İnteraktif "Dijital Meslek Karar Ağacı" (Stand Ziyaretçi Deneyimi)</h2>
+      <div class="tree-grid">
+        <div>
+          <div class="q-block">
+            <label>1. Bir okul projesinde hangi görevi üstlenmek seni daha çok heyecanlandırır?</label>
+            <select id="q1" onchange="runCareerTree()">
+              <option value="R">Cihaz/maket kurmak, devreyi çalıştırmak veya saha uygulaması yapmak</option>
+              <option value="I" selected>Verileri analiz etmek, bilimsel neden-sonuç araştırması yapmak</option>
+              <option value="A">Projenin afişini, videosunu veya görsel hikayesini tasarlamak</option>
+              <option value="S">Ziyaretçilere sunum yapmak, insanlarla iletişim kurup anlatmak</option>
+              <option value="E">Ekibi organize etmek, görev dağılımı ve liderlik yapmak</option>
+              <option value="C">Tabloları, bütçeyi ve dosya düzenini hatasız hazırlamak</option>
+            </select>
+          </div>
+          <div class="q-block">
+            <label>2. Gelecekte nasıl bir çalışma ortamında daha mutlu olursun?</label>
+            <select id="q2" onchange="runCareerTree()">
+              <option value="R">Açık hava, akıllı fabrika, üretim sahası veya robotik atölyesi</option>
+              <option value="I" selected>Ar-Ge laboratuvarı, veri merkezi veya teknoloji enstitüsü</option>
+              <option value="A">Tasarım stüdyosu, medya/oyun ajansı veya esnek yaratıcı ofis</option>
+              <option value="S">Eğitim kurumu, danışmanlık merkezi, hastane veya sosyal kurum</option>
+              <option value="E">Kurumsal yönetim merkezi, kendi girişimim (Start-up) veya hukuk/strateji ofisi</option>
+              <option value="C">Finans teknolojileri merkezi, siber güvenlik birimi veya denetim ofisi</option>
+            </select>
+          </div>
+          <div class="q-block">
+            <label>3. Çözmekten en çok keyif aldığın problem türü hangisidir?</label>
+            <select id="q3" onchange="runCareerTree()">
+              <option value="R">Bozulan bir mekanizmayı onarmak veya fiziksel bir ürün inşa etmek</option>
+              <option value="I">Karmaşık bir algoritma, hastalık veya doğa olayını çözmek</option>
+              <option value="A">Sıradan bir fikri estetik ve orijinal bir tasarıma dönüştürmek</option>
+              <option value="S">Bir insanın kaygısını azaltmak veya ona yeni bir beceri öğretmek</option>
+              <option value="E">Bir fikri büyüterek binlerce kişiye ulaştıracak stratejiyi kurmak</option>
+              <option value="C">Veri karmaşasını güvenli ve kurallı bir sisteme oturtmak</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-panel" id="treeResult">
+          <!-- JS ile otomatik doldurulur -->
+        </div>
+      </div>
+    </div>
+
+    <!-- İSTATİSTİK ÖZET KARTLARI -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Örneklem Sayısı (N)</div>
+        <div class="value" id="stN">0</div>
+        <div class="sub">Ankete katılan öğrenci sayısı</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#2563eb;">
+        <div class="label">Gelecek Meslekleri Farkındalığı</div>
+        <div class="value" id="stAware">0.0 / 30</div>
+        <div class="sub">Ortalama farkındalık puanı</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#f59e0b;">
+        <div class="label">Kariyer Kararsızlığı Ort.</div>
+        <div class="value" id="stIndec">0.0 / 30</div>
+        <div class="sub">Meslek seçimi belirsizliği</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#e11d48;">
+        <div class="label">Farkındalık ↔ Kararsızlık (r)</div>
+        <div class="value" id="stCorr">0.00</div>
+        <div class="sub" id="stCorrSub">Pearson Korelasyon Katsayısı</div>
+      </div>
+    </div>
+
+    <!-- ANKET VERİSİ EKLEME -->
+    <div class="card">
+      <h2>➕ Yeni Öğrenci Kariyer Anketi Verisi Ekle</h2>
+      <div class="entry-form">
+        <div>
+          <label>Sınıf</label>
+          <select id="inGrade">
+            <option value="9">9. Sınıf</option>
+            <option value="10">10. Sınıf</option>
+            <option value="11">11. Sınıf</option>
+            <option value="12">12. Sınıf</option>
+          </select>
+        </div>
+        <div>
+          <label>Hedeflenen Meslek Türü</label>
+          <select id="inTarget">
+            <option value="Geleceğin Meslekleri">Geleceğin Meslekleri</option>
+            <option value="Geleneksel Meslekler">Geleneksel Meslekler</option>
+            <option value="Kararsız">Henüz Kararsız</option>
+          </select>
+        </div>
+        <div>
+          <label>Temel Tercih Etkeni</label>
+          <select id="inFactor">
+            <option value="İlgi ve Yetenek">Kendi İlgi ve Yeteneğim</option>
+            <option value="Aile İsteği">Ailemin İsteği</option>
+            <option value="Maaş/Garanti">Maaş / İş Garantisi</option>
+            <option value="Sınav Puanı">Sınav Puanım Neye Yeterse</option>
+          </select>
+        </div>
+        <div>
+          <label>Baskın RIASEC Profili</label>
+          <select id="inRiasec">
+            <option value="Araştırmacı">Araştırmacı (Bilim/YZ)</option>
+            <option value="Gerçekçi">Gerçekçi (Teknik/Robotik)</option>
+            <option value="Sanatçı">Sanatçı (Tasarım/Oyun)</option>
+            <option value="Sosyal">Sosyal (PDR/Eğitim)</option>
+            <option value="Girişimci">Girişimci (Yönetim/Hukuk)</option>
+            <option value="Geleneksel">Geleneksel (Siber/FinTech)</option>
+          </select>
+        </div>
+        <div>
+          <label>Farkındalık Puanı (6-30)</label>
+          <input type="number" min="6" max="30" id="inAware" value="24">
+        </div>
+        <div>
+          <label>Kararsızlık Puanı (6-30)</label>
+          <input type="number" min="6" max="30" id="inIndec" value="11">
+        </div>
+        <div>
+          <button class="btn-teal" style="width:100%;" onclick="addRow()">+ Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAFİKLER -->
+    <div class="tree-grid" style="margin-bottom:20px;">
+      <div class="card" style="margin-bottom:0;">
+        <h2>📊 Grafik 1: Meslek Yönelimine Göre Farkındalık ve Kariyer Kararsızlığı</h2>
+        <canvas id="groupChart" width="540" height="260"></canvas>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>📈 Grafik 2: Öğrencilerin Meslek Seçimini Etkileyen Faktörler (%)</h2>
+        <canvas id="factorChart" width="540" height="260"></canvas>
+      </div>
+    </div>
+
+    <!-- OTOMATİK BULGU METNİ -->
+    <div class="card">
+      <h2>📝 Poster İçin Otomatik Bilimsel Bulgu ve Sonuç Paragrafı</h2>
+      <div class="report-box" id="autoReport"></div>
+    </div>
+
+    <!-- VERİ TABLOSU -->
+    <div class="card">
+      <h2>📋 Öğrenci Kariyer Araştırması Veri Tablosu</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Sınıf</th>
+              <th>Hedef Meslek Yönelimi</th>
+              <th>En Önemli Tercih Etkeni</th>
+              <th>RIASEC Profili</th>
+              <th>Gelecek Farkındalığı (6-30)</th>
+              <th>Kariyer Kararsızlığı (6-30)</th>
+              <th>Sil</th>
+            </tr>
+          </thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const profiles = {
+      R: {
+        name: 'GERÇEKÇİ / UYGULAMACI (REALISTIC)',
+        desc: 'Somut üretim, mekanik sistemler, doğa ve mühendislik uygulamalarında güçlüsün.',
+        trad: 'Makine Mühendisi, Elektrik-Elektronik Mühendisi, Ziraat Mühendisi, Pilot',
+        fut: ['🤖 Otonom Sistemler ve Robotik Mühendisi', '🚁 Akıllı Tarım ve Dron Filosu Operatörü', '⚡ Yenilenebilir Enerji ve Yeşil Hidrojen Uzmanı', '🦾 3B Biyo-Baskı ve Akıllı Üretim Uzmanı']
+      },
+      I: {
+        name: 'ARAŞTIRMACI / ANALİTİK (INVESTIGATIVE)',
+        desc: 'Bilimsel merak, veri analizi, algoritma kurma ve kök neden bulmada güçlüsün.',
+        trad: 'Doktor, Yazılım Mühendisi, Biyolog, Kimyager, Akademisyen',
+        fut: ['🧠 Yapay Zekâ ve Derin Öğrenme Mühendisi', '🧬 Biyoenformatik ve Genetik Tasarım Uzmanı', '🌍 İklim Modelleme ve Veri Bilimcisi', '🔬 Nöroteknoloji ve Beyin-Bilgisayar Arayüzü Uzmanı']
+      },
+      A: {
+        name: 'SANATÇI / YARATICI (ARTISTIC)',
+        desc: 'Estetik bakış, özgün kurgu, görsel/işitsel tasarım ve hayal gücünde güçlüsün.',
+        trad: 'Mimar, Grafik Tasarımcı, Yazar, Yönetmen, Endüstriyel Tasarımcı',
+        fut: ['🥽 XR / Artırılmış Gerçeklik ve Evren Tasarımcısı', '🎨 Kullanıcı Deneyimi (UI/UX) ve Etkileşim Mimarı', '🎮 Dijital Oyun Dünyası ve Karakter Tasarımcısı', '✨ Üretken Yapay Zekâ Kreatif Direktörü']
+      },
+      S: {
+        name: 'SOSYAL / EMPATİK (SOCIAL)',
+        desc: 'İnsan psikolojisi, empati, rehberlik, eğitim ve toplumsal faydada güçlüsün.',
+        trad: 'Psikolojik Danışman (PDR), Öğretmen, Psikolog, Hemşire',
+        fut: ['🌿 Dijital Refah (Well-being) ve Ekran Dengesi Danışmanı', '🎓 Yapay Zekâ Destekli Öğrenme Deneyimi Tasarımcısı', '🤝 İnsan-Makine İş Birliği ve Kültür Koçu', '🧓 Aktif Yaşlanma ve Gerontoloji Uzmanı']
+      },
+      E: {
+        name: 'GİRİŞİMCİ / LİDER (ENTERPRISING)',
+        desc: 'İkna, organizasyon, stratejik yönetim, hukuk ve liderlikte güçlüsün.',
+        trad: 'Avukat, İşletmeci, Uluslararası İlişkiler, Pazarlama Yöneticisi',
+        fut: ['⚖️ Yapay Zekâ Etiği ve Bilişim Hukuku Uzmanı', '🌱 Sürdürülebilirlik (ESG) ve Karbon Ekonomisi Stratejisti', '🚀 Dijital Ürün ve Büyüme (Growth) Yöneticisi', '💡 Teknoloji Girişimcisi (DeepTech Start-up Kurucusu)']
+      },
+      C: {
+        name: 'GELENEKSEL / SİSTEMATİK (CONVENTIONAL)',
+        desc: 'Veri güvenliği, kurallı sistemler, finansal analiz ve planlamada güçlüsün.',
+        trad: 'Mali Müşavir, Bankacı, İstatistikçi, Denetçi',
+        fut: ['🔐 Siber Güvenlik ve Adli Bilişim Analisti', '💳 FinTech ve Blokzincir Sistem Denetçisi', '📊 Büyük Veri (Big Data) Kalite ve Gizlilik Yöneticisi', '📦 Akıllı Tedarik Zinciri ve Otomasyon Denetçisi']
+      }
+    };
+
+    function runCareerTree() {
+      const picks = [
+        document.getElementById('q1').value,
+        document.getElementById('q2').value,
+        document.getElementById('q3').value
+      ];
+      const counts = {};
+      picks.forEach(p => counts[p] = (counts[p] || 0) + 1);
+      const topCode = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+      const p = profiles[topCode];
+
+      document.getElementById('treeResult').innerHTML = `
+        <div class="badge-riasec">BASKIN KARİYER PROFİLİN: ${p.name}</div>
+        <p style="font-size:0.88rem; margin:0 0 8px 0; color:#1e293b;">${p.desc}</p>
+        <p style="font-size:0.84rem; margin:0 0 8px 0;"><strong>🏛️ Geleneksel Meslek Eşleşmesi:</strong> ${p.trad}</p>
+        <div style="background:white; padding:10px 12px; border-radius:8px; border:1px solid #99f6e4;">
+          <strong style="color:#0f766e; font-size:0.88rem;">🚀 Sana Uygun 2030 Geleceğin Meslekleri:</strong>
+          <ul style="margin:6px 0 0 0; padding-left:18px; font-size:0.86rem; line-height:1.5;">
+            ${p.fut.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    let rows = [];
+    const sampleRows = [
+      { grade: '11', target: 'Geleceğin Meslekleri', factor: 'İlgi ve Yetenek', riasec: 'Araştırmacı', aware: 26, indec: 9 },
+      { grade: '12', target: 'Geleneksel Meslekler', factor: 'Aile İsteği', riasec: 'Sosyal', aware: 14, indec: 24 },
+      { grade: '10', target: 'Kararsız', factor: 'Sınav Puanı', riasec: 'Sanatçı', aware: 11, indec: 27 },
+      { grade: '11', target: 'Geleceğin Meslekleri', factor: 'İlgi ve Yetenek', riasec: 'Gerçekçi', aware: 25, indec: 10 },
+      { grade: '9',  target: 'Kararsız', factor: 'Maaş/Garanti', riasec: 'Girişimci', aware: 12, indec: 25 },
+      { grade: '12', target: 'Geleceğin Meslekleri', factor: 'İlgi ve Yetenek', riasec: 'Geleneksel', aware: 27, indec: 8 },
+      { grade: '10', target: 'Geleneksel Meslekler', factor: 'Maaş/Garanti', riasec: 'Araştırmacı', aware: 18, indec: 19 },
+      { grade: '11', target: 'Geleneksel Meslekler', factor: 'Aile İsteği', riasec: 'Girişimci', aware: 15, indec: 22 },
+      { grade: '12', target: 'Kararsız', factor: 'Sınav Puanı', riasec: 'Sosyal', aware: 13, indec: 26 },
+      { grade: '10', target: 'Geleceğin Meslekleri', factor: 'İlgi ve Yetenek', riasec: 'Sanatçı', aware: 24, indec: 11 }
+    ];
+
+    function avg(arr) {
+      return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+    }
+
+    function pearson(x, y) {
+      const n = x.length;
+      if (n < 2) return 0;
+      const mx = avg(x), my = avg(y);
+      let num = 0, dx2 = 0, dy2 = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = x[i] - mx, dy = y[i] - my;
+        num += dx * dy; dx2 += dx * dx; dy2 += dy * dy;
+      }
+      return Math.sqrt(dx2 * dy2) === 0 ? 0 : num / Math.sqrt(dx2 * dy2);
+    }
+
+    function addRow() {
+      rows.push({
+        grade: document.getElementById('inGrade').value,
+        target: document.getElementById('inTarget').value,
+        factor: document.getElementById('inFactor').value,
+        riasec: document.getElementById('inRiasec').value,
+        aware: parseFloat(document.getElementById('inAware').value) || 6,
+        indec: parseFloat(document.getElementById('inIndec').value) || 6
+      });
+      renderAll();
+    }
+
+    function delRow(i) {
+      rows.splice(i, 1);
+      renderAll();
+    }
+
+    function loadSample() {
+      rows = JSON.parse(JSON.stringify(sampleRows));
+      renderAll();
+    }
+
+    function renderAll() {
+      const tb = document.getElementById('tBody');
+      tb.innerHTML = '';
+      rows.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${r.grade}. Sınıf</td>
+          <td><strong>${r.target}</strong></td>
+          <td>${r.factor}</td>
+          <td>${r.riasec}</td>
+          <td style="color:#0f766e; font-weight:700;">${r.aware}</td>
+          <td style="color:#e11d48; font-weight:700;">${r.indec}</td>
+          <td><button class="btn-red" style="padding:4px 8px; font-size:0.75rem;" onclick="delRow(${i})">Sil</button></td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      const n = rows.length;
+      document.getElementById('stN').textContent = n;
+      if (!n) return;
+
+      const awArr = rows.map(r => r.aware);
+      const inArr = rows.map(r => r.indec);
+      const mAw = avg(awArr);
+      const mIn = avg(inArr);
+      const corr = pearson(awArr, inArr);
+
+      document.getElementById('stAware').textContent = mAw.toFixed(1) + ' / 30';
+      document.getElementById('stIndec').textContent = mIn.toFixed(1) + ' / 30';
+      document.getElementById('stCorr').textContent = corr.toFixed(2);
+      document.getElementById('stCorrSub').textContent = corr < -0.3 ? 'Negatif anlamlı ilişki (Farkındalık arttıkça kararsızlık azalıyor)' : 'Pearson korelasyon katsayısı';
+
+      const gFut = rows.filter(r => r.target === 'Geleceğin Meslekleri');
+      const gTrad = rows.filter(r => r.target === 'Geleneksel Meslekler');
+      const gUnd = rows.filter(r => r.target === 'Kararsız');
+
+      drawGroupChart([
+        { label: 'Gelecek Meslekleri', aw: avg(gFut.map(r => r.aware)), ind: avg(gFut.map(r => r.indec)) },
+        { label: 'Geleneksel Meslekler', aw: avg(gTrad.map(r => r.aware)), ind: avg(gTrad.map(r => r.indec)) },
+        { label: 'Kararsız Grup', aw: avg(gUnd.map(r => r.aware)), ind: avg(gUnd.map(r => r.indec)) }
+      ]);
+
+      drawFactorChart(rows);
+
+      document.getElementById('autoReport').innerHTML = `
+        <strong>BİLİMSEL BULGU ÖZETİ (Postere Yapıştırılabilir):</strong> Araştırmamıza katılan <strong>N=${n}</strong> öğrencinin Geleceğin Meslekleri Farkındalık puan ortalaması <strong>${mAw.toFixed(1)}</strong> ve Kariyer Kararsızlığı puan ortalaması <strong>${mIn.toFixed(1)}</strong> olarak hesaplanmıştır. Yapılan Pearson korelasyon analizi sonucunda; öğrencilerin kendi yeteneklerini ve geleceğin mesleklerini tanıma düzeyi ile kariyer kararsızlığı arasında <strong>r = ${corr.toFixed(2)}</strong> düzeyinde güçlü ve negatif yönlü anlamlı bir ilişki saptanmıştır.<br><br>
+        Meslek seçimini <em>"Aile isteği veya sadece sınav puanı"</em>na göre yapan öğrencilerde kariyer kararsızlığı ortalaması <strong>${avg(gUnd.map(r => r.indec)).toFixed(1)}</strong> iken, kendi ilgi-yetenek profilini (RIASEC) geleceğin meslekleriyle eşleştiren öğrencilerde kararsızlık puanı <strong>${avg(gFut.map(r => r.indec)).toFixed(1)}</strong>'e düşmektedir.
+      `;
+    }
+
+    function drawGroupChart(groups) {
+      const c = document.getElementById('groupChart');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const padL = 45, padB = 40, padT = 32, h = c.height - padT - padB, w = c.width - padL - 20;
+
+      for (let v = 0; v <= 30; v += 6) {
+        const y = padT + h - (v / 30) * h;
+        ctx.fillStyle = '#64748b'; ctx.font = '11px Segoe UI';
+        ctx.fillText(v, 18, y + 4);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(c.width - 20, y); ctx.stroke();
+      }
+
+      const gw = w / groups.length;
+      groups.forEach((g, idx) => {
+        const xc = padL + idx * gw + gw / 2;
+        const bw = 32;
+        const hAw = (g.aw / 30) * h;
+        const hIn = (g.ind / 30) * h;
+
+        ctx.fillStyle = '#0d9488';
+        ctx.fillRect(xc - bw - 4, padT + h - hAw, bw, hAw);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Segoe UI';
+        ctx.fillText(g.aw.toFixed(1), xc - bw, padT + h - hAw - 5);
+
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(xc + 4, padT + h - hIn, bw, hIn);
+        ctx.fillText(g.ind.toFixed(1), xc + 8, padT + h - hIn - 5);
+
+        ctx.font = '11.5px Segoe UI';
+        ctx.fillText(g.label, xc - 48, padT + h + 20);
+      });
+
+      ctx.fillStyle = '#0d9488'; ctx.fillRect(padL + 10, 8, 12, 12);
+      ctx.fillStyle = '#0f172a'; ctx.font = '11.5px Segoe UI';
+      ctx.fillText('Farkındalık Puanı (6-30)', padL + 28, 18);
+
+      ctx.fillStyle = '#e11d48'; ctx.fillRect(padL + 200, 8, 12, 12);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('Kariyer Kararsızlığı (6-30)', padL + 218, 18);
+    }
+
+    function drawFactorChart(rows) {
+      const c = document.getElementById('factorChart');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const factors = ['İlgi ve Yetenek', 'Maaş/Garanti', 'Aile İsteği', 'Sınav Puanı'];
+      const colors = ['#0d9488', '#2563eb', '#f59e0b', '#e11d48'];
+      const n = rows.length || 1;
+
+      factors.forEach((f, idx) => {
+        const cnt = rows.filter(r => r.factor === f).length;
+        const pct = Math.round((cnt / n) * 100);
+        const y = 35 + idx * 52;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Segoe UI';
+        ctx.fillText(`${f} (%${pct})`, 25, y);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(25, y + 8, 460, 18);
+
+        ctx.fillStyle = colors[idx];
+        ctx.fillRect(25, y + 8, (pct / 100) * 460, 18);
+      });
+    }
+
+    function exportCSV() {
+      let csv = '\uFEFFOgrenci_No;Sinif;Hedef_Meslek_Yonelimi;Tercih_Etkeni;RIASEC_Profili;Gelecek_Farkindalik_Puani;Kariyer_Kararsizligi_Puani\n';
+      rows.forEach((r, i) => {
+        csv += `${i + 1};${r.grade};${r.target};${r.factor};${r.riasec};${r.aware};${r.indec}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tubitak_4006b_kariyer_verileri.csv';
+      a.click();
+    }
+
+    window.onload = () => {
+      runCareerTree();
+      loadSample();
+    };
+  </script>
+</body>
+</html>

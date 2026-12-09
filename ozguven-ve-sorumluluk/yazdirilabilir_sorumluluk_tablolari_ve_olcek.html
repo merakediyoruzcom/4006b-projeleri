@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Yazdırılabilir Sorumluluk Tablosu, Veli Rehberi ve Ön Test-Son Test Ölçeği</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+    .no-print-bar {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .no-print-bar button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: white;
+      padding: 13mm;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      page-break-after: always;
+    }
+    .header-box {
+      border-bottom: 3px solid #059669;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .header-box h2 {
+      margin: 0;
+      font-size: 13.5pt;
+      color: #065f46;
+      text-transform: uppercase;
+    }
+    .header-box p {
+      margin: 4px 0 0 0;
+      font-size: 9.5pt;
+      color: #475569;
+      font-style: italic;
+    }
+    .section-title {
+      background: #ecfdf5;
+      border-left: 4px solid #059669;
+      padding: 5px 10px;
+      font-weight: 700;
+      font-size: 10pt;
+      margin: 10px 0 8px 0;
+      color: #065f46;
+    }
+    table.board-table, table.scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin-top: 6px;
+    }
+    table.board-table th, table.board-table td,
+    table.scale-table th, table.scale-table td {
+      border: 1.5px solid #64748b;
+      padding: 7px 8px;
+    }
+    table.board-table th, table.scale-table th {
+      background: #f0fdf4;
+      color: #065f46;
+      text-align: center;
+      font-weight: 700;
+    }
+    .check-cell {
+      width: 38px;
+      height: 34px;
+      text-align: center;
+      font-size: 13pt;
+      color: #cbd5e1;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rule-card {
+      border: 1.5px solid #a7f3d0;
+      background: #f0fdf4;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 9pt;
+    }
+    .rule-card strong {
+      color: #065f46;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .sunday-box {
+      margin-top: 12px;
+      border: 2px dashed #059669;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .sunday-box h4 {
+      margin: 0 0 6px 0;
+      color: #065f46;
+      font-size: 10.5pt;
+    }
+    .age-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .age-box h4 {
+      margin: 0 0 6px 0;
+      font-size: 10.5pt;
+    }
+    .age-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 9.2pt;
+    }
+    .age-box li {
+      margin-bottom: 3px;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print-bar { display: none; }
+      .page { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div>
+      <strong>🌱 TÜBİTAK 4006-B Baskı Paketi:</strong> Sayfa 1: Duvar/Buzdolabı Sorumluluk Tablosu (Tasarım Ürünü) | Sayfa 2: Veli El Rehberi | Sayfa 3: Ön Test – Son Test Ölçeği
+    </div>
+    <button onclick="window.print()">🖨️ Yazdır / PDF Kaydet (Ctrl+P)</button>
+  </div>
+
+  <!-- SAYFA 1: TASARIM ÜRÜNÜ — DUVARA/BUZDOLABINA ASILABİLİR SİLİNEBİLİR SORUMLULUK TABLOSU -->
+  <div class="page" contenteditable="true">
+    <div class="header-box">
+      <h2>⛵ KENDİ HAYATIMIN KAPTANIYIM: HAFTALIK ÖZ-YETERLİLİK VE SORUMLULUK TABLOSU</h2>
+      <p>“Özgüven kendine güvenerek değil, yaparak kazanılır.” — TÜBİTAK 4006-B Tasarım Materyali</p>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; background:#f0fdf4; border:1px solid #a7f3d0; padding:8px 12px; border-radius:6px; font-size:9.5pt; margin-bottom:10px;">
+      <span><strong>Kaptanın (Çocuğun) Adı:</strong> ........................................</span>
+      <span><strong>Yaşı:</strong> .......</span>
+      <span><strong>Hafta:</strong> .... / .... / 202.. &nbsp; ( [ ] 1.Hafta [ ] 2.Hafta [ ] 3.Hafta [ ] 4.Hafta )</span>
+    </div>
+
+    <p style="font-size:8.8pt; margin:0 0 6px 0; color:#334155;">
+      <strong>💡 Kullanım İpucu:</strong> Bu sayfayı <strong>şeffaf föy dosyaya</strong> geçirerek buzdolabına veya çocuk odası duvarına yapıştırabilirsiniz. Tahta kalemiyle her akşam birlikte <strong>✓ / ✖</strong> işareti koyup Pazar günü ıslak mendille silerek yeni haftaya başlayabilirsiniz!
+    </p>
+
+    <table class="board-table">
+      <thead>
+        <tr>
+          <th style="width:34px;">No</th>
+          <th style="text-align:left;">Bu Hafta Birlikte Belirlediğimiz Sorumluluklarım<br><small>(Çocukla birlikte karar vererek yazınız)</small></th>
+          <th>Pzt</th>
+          <th>Sal</th>
+          <th>Çar</th>
+          <th>Per</th>
+          <th>Cum</th>
+          <th>Cmt</th>
+          <th>Paz</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center; font-weight:bold;">1</td>
+          <td><strong>Sabah & Öz-Bakım:</strong> <span style="color:#64748b;">(Örn: Yatağımı düzeltmek, diş fırçalamak)</span></td>
+          <td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:bold;">2</td>
+          <td><strong>Sofra Katkısı:</strong> <span style="color:#64748b;">(Örn: Sofrayı kurmak/kaldırmak, bulaşık makinesi)</span></td>
+          <td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:bold;">3</td>
+          <td><strong>Düzen & Hazırlık:</strong> <span style="color:#64748b;">(Örn: Oyuncakları/masayı toplamak, okul çantamı hazırlamak)</span></td>
+          <td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:bold;">4</td>
+          <td><strong>Ev İçi Rol / Çevre:</strong> <span style="color:#64748b;">(Örn: Evin Geri Dönüşüm / Çiçek Sulama Sorumlusu)</span></td>
+          <td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:bold;">5</td>
+          <td><strong>Akademik / Hobi:</strong> <span style="color:#64748b;">(Örn: Günlük çizim/okuma/ödev görevimi masada tamamlamak)</span></td>
+          <td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td>
+        </tr>
+        <tr>
+          <td style="text-align:center; font-weight:bold;">6</td>
+          <td><strong>Kendi Seçtiğim Özel Görev:</strong> ........................................................................</td>
+          <td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td><td class="check-cell">▢</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sunday-box">
+      <h4>☕ PAZAR GÜNÜ AİLE SÖYLEŞİSİ KÖŞESİ (Hafta Sonu Birlikte Doldurulur)</h4>
+      <div style="font-size:9.3pt; line-height:1.75;">
+        🌟 <strong>1. Bu hafta başardığım için kendimle en çok gurur duyduğum görev:</strong> ....................................................................................<br>
+        🧩 <strong>2. Bu hafta yaparken en çok zorlandığım görev ve nedeni:</strong> ..................................................................................................<br>
+        💡 <strong>3. Önümüzdeki hafta bu görevi nasıl daha kolay hale getirebiliriz?</strong> .....................................................................................<br>
+        ❤️ <strong>4. Anne / Babanın Teşekkür Notu:</strong> <em>"Bu hafta evimize yaptığın katkılar için teşekkür ederiz, seninle gurur duyuyoruz!"</em>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:12px;">EBEVEYNLER İÇİN 4 ALTIN KURAL HATIRLATICISI (UYGULAMANIN ANAYASASI)</div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <strong>1. Ödül veya Ceza Yok!</strong>
+        Görevler oyuncak/harçlık ticaretiyle veya ceza korkusuyla yapılmaz. Amaç içsel "Ben başarabiliyorum" duygusudur.
+      </div>
+      <div class="rule-card">
+        <strong>2. Sorgulama Değil, Rehberlik!</strong>
+        ❌ <em>"Yaptın mı? Hadi çabuk ol!"</em> yerine;<br>
+        ✅ <em>"Bugünkü görevlerde ne durumdayız, nerede zorlandın?"</em>
+      </div>
+      <div class="rule-card">
+        <strong>3. Hata Yapma Özgürlüğü!</strong>
+        Yatak yamuk toplanabilir, bulaşık eksik dizilebilir. Önemli olan kusursuz sonuç değil, çocuğun deneme cesaretidir.
+      </div>
+      <div class="rule-card">
+        <strong>4. Pazar Günü Değerlendirmesi!</strong>
+        Her Pazar tablo sıfırlanır; başarılar takdir edilir, aksayan yönler suçlamadan konuşulur ve yeni hafta planlanır.
+      </div>
+    </div>
+  </div>
+
+  <!-- SAYFA 2: VELİ EL REHBERİ (FUAR STANDI VE AİLE EĞİTİM BROŞÜRÜ) -->
+  <div class="page" contenteditable="true">
+    <div class="header-box">
+      <h2>📘 ÇOCUKLARDA VE GENÇLERDE ÖZGÜVEN VE SORUMLULUK REHBERİ</h2>
+      <p>“Özgüven kendine güvenerek değil, yaparak kazanılır.” — Okul PDR Servisi & TÜBİTAK 4006-B Proje Ekibi</p>
+    </div>
+
+    <p style="font-size:9.5pt; background:#f8fafc; border-left:4px solid #059669; padding:8px 12px; margin:0 0 10px 0;">
+      <strong>Rehberin Amacı:</strong> Çocuklara sadece ev işi yaptırmak değil; onların <strong>kendi hayatlarının kaptanı</strong> olmalarını sağlamak ve <em>"Ben başarabiliyorum"</em> duygusunu (öz-yeterliliği) içselleştirmelerine alan açmaktır.
+    </p>
+
+    <div class="section-title">YAŞ GRUPLARINA GÖRE ÖRNEK SORUMLULUK MATRİSİ</div>
+    <p style="font-size:8.8pt; margin:0 0 8px 0;">
+      <em>(Bu liste çocuğun gelişimine göre esnetilebilir; temel kural kendi yapabileceği ama ona anlamlı bir çaba ettirecek işler olmasıdır.)</em>
+    </p>
+
+    <div class="age-box" style="border-color:#22c55e; background:#f0fdf4;">
+      <h4 style="color:#15803d;">🟢 3 - 5 Yaş Grubu (Temel Öz-Bakım ve Küçük Ev Katkıları)</h4>
+      <ul>
+        <li><strong>Sabah:</strong> Yatağını düzeltmeye çalışmak (başta destekle, zamanla tek başına).</li>
+        <li><strong>Kişisel Bakım:</strong> Diş fırçalama, elleri-yüzü yıkama (hatırlatmayla).</li>
+        <li><strong>Sofra:</strong> Masaya kırılmayacak peçete, çatal ve kaşıkları dağıtmak.</li>
+        <li><strong>Düzen:</strong> Oyuncaklarını kutusuna toplamak, kirli kıyafetlerini sepetine atmak.</li>
+        <li><strong>Akademik / Hobi:</strong> Yaşına uygun boyama veya çizim görevini tek başına masada tamamlamak.</li>
+      </ul>
+    </div>
+
+    <div class="age-box" style="border-color:#3b82f6; background:#eff6ff;">
+      <h4 style="color:#1d4ed8;">🔵 6 - 9 Yaş Grubu (Ev İçi Sorumluluk ve Bağımsızlık)</h4>
+      <ul>
+        <li><strong>Okul / Ulaşım:</strong> Okula kendi başına hazırlanmak (akşamdan okul çantasını ve kıyafetini kontrol etmek).</li>
+        <li><strong>Kişisel Bakım:</strong> Tam bağımsız kişisel bakım ve hijyen alışkanlığı.</li>
+        <li><strong>Sofra:</strong> Sofrayı kurmaya ve kaldırmaya aktif yardım etmek, bulaşık makinesini dizmek/boşaltmak (güvenli alanlarda).</li>
+        <li><strong>Ev İçi Çevre Rolü:</strong> Örneğin <em>"Evin Geri Dönüşüm Sorumlusu"</em> olmak (kağıt, plastik, cam atıkları sınıflandırmak).</li>
+        <li><strong>Kardeş / Ortak Alan:</strong> Kardeşle ilgili küçük destekler veya salon/ortak alanların düzenine katkı.</li>
+      </ul>
+    </div>
+
+    <div class="age-box" style="border-color:#f59e0b; background:#fffbeb;">
+      <h4 style="color:#b45309;">🟠 10 - 14+ Yaş Grubu (Öz-Yönetim, Planlama ve Yaşam Becerileri)</h4>
+      <ul>
+        <li><strong>Zaman ve Akademik Öz-Yönetim:</strong> Sabah kendi alarmıyla uyanmak, haftalık ders/ödev planını ebeveyn hatırlatması olmadan yürütmek.</li>
+        <li><strong>Mutfak ve Yaşam Becerisi:</strong> Haftada bir öğün basit bir yemeği/kahvaltıyı hazırlamak, çamaşır makinesini çalıştırmak ve kendi kıyafetlerini katlamak.</li>
+        <li><strong>Finansal & Ekolojik Sorumluluk:</strong> Haftalık harçlık bütçesini planlamak, evdeki enerji/su tasarrufu kontrolünü üstlenmek.</li>
+        <li><strong>Sosyal Katkı:</strong> Ev alışveriş listesini hazırlamaya ve taşımaya destek olmak, aile içi kararlarda aktif sorumluluk almak.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">EVDE NASIL UYGULANIR? (4 ADIMDA YOL HARİTASI)</div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <strong>Adım 1 — Malzeme Tedariği</strong>
+        Duvara veya buzdolabına yapışan şeffaf/silinebilir sorumluluk tablosunu çocuğun göz hizasına asın.
+      </div>
+      <div class="rule-card">
+        <strong>Adım 2 — Birlikte Belirleme</strong>
+        Çocukla oturun: <em>"Önümüzdeki hafta evde sorumluluklarımız neler olsun?"</em> diye sorun. Onun da fikir vermesini sağlayın.
+      </div>
+      <div class="rule-card">
+        <strong>Adım 3 — Akşam Kutlaması</strong>
+        Her akşam görevler bittiğinde birlikte tabloya birer işaret koyun (bu, çocuk için küçük bir başarma kutlamasıdır).
+      </div>
+      <div class="rule-card">
+        <strong>Adım 4 — Pazar Söyleşisi</strong>
+        Pazar kahvaltısında tabloyu masaya yatırın. Başarıları takdir edin, zorlanılan noktalar üzerine dertleşip yeni haftayı kurun.
+      </div>
+    </div>
+  </div>
+
+  <!-- SAYFA 3: ÖN TEST - SON TEST GÖZLEM ÖLÇEĞİ VE VELİ ONAM FORMU -->
+  <div class="page" contenteditable="true">
+    <div class="header-box">
+      <h2>📊 TÜBİTAK 4006-B ÖZ-YETERLİLİK VE SORUMLULUK GÖZLEM ÖLÇEĞİ (ÖN TEST / SON TEST)</h2>
+      <p>4 Haftalık Ev İçi Sorumluluk Matrisi Uygulamasının Etkililiğini Değerlendirme Formu</p>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; background:#f8fafc; border:1px solid #cbd5e1; padding:7px 12px; border-radius:6px; font-size:9.2pt; margin-bottom:8px;">
+      <span><strong>Aile / Öğrenci Kodu:</strong> AİLE - ..........</span>
+      <span><strong>Çocuğun Yaş Grubu:</strong> [ ] 3-5 &nbsp; [ ] 6-9 &nbsp; [ ] 10-14+</span>
+      <span><strong>Ölçüm:</strong> [ ] ÖN TEST (1. Gün) &nbsp; [ ] SON TEST (4. Hafta Sonu)</span>
+    </div>
+
+    <p style="font-size:8.8pt; margin:0 0 6px 0;">
+      <strong>Sayın Veli,</strong> Aşağıdaki ifadeleri çocuğunuzun son 1 haftadaki gerçek davranışlarını gözlemleyerek puanlayınız:<br>
+      <em>(1: Hiçbir Zaman &nbsp;|&nbsp; 2: Nadiren &nbsp;|&nbsp; 3: Bazen &nbsp;|&nbsp; 4: Sık Sık &nbsp;|&nbsp; 5: Her Zaman)</em>
+    </p>
+
+    <table class="scale-table">
+      <thead>
+        <tr>
+          <th style="width:26px;">No</th>
+          <th style="width:115px;">Alt Boyut</th>
+          <th style="text-align:left;">Gözlenen Davranış İfadesi</th>
+          <th style="width:30px;">1</th><th style="width:30px;">2</th><th style="width:30px;">3</th><th style="width:30px;">4</th><th style="width:30px;">5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td><strong>Bağımsız Sorumluluk</strong></td>
+          <td>Sabah kalktığında yatağını düzeltme ve kişisel bakım (diş/el-yüz) görevlerini hatırlatmadan yapar.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">2</td>
+          <td><strong>Bağımsız Sorumluluk</strong></td>
+          <td>Kullandığı eşyaları, oyuncakları veya çalışma masasını iş bitiminde kendiliğinden toplar.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">3</td>
+          <td><strong>Bağımsız Sorumluluk</strong></td>
+          <td>Sofra kurma/kaldırma ve ev içi çevre görevlerine (geri dönüşüm vb.) istekle katılır.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">4</td>
+          <td><strong>Bağımsız Sorumluluk</strong></td>
+          <td>Ertesi günün okul/etkinlik hazırlığını (çanta, kıyafet) akşamdan kendi başına tamamlar.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">5</td>
+          <td><strong>Öz-Yeterlilik & Özgüven</strong></td>
+          <td>Yeni veya zor bir görevle karşılaştığında "Ben yapamam" demek yerine deneme cesareti gösterir.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">6</td>
+          <td><strong>Öz-Yeterlilik & Özgüven</strong></td>
+          <td>Bir işi yaparken hata yaptığında küsmek veya bırakmak yerine tekrar denemeye açıktır.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">7</td>
+          <td><strong>Öz-Yeterlilik & Özgüven</strong></td>
+          <td>Bir görevi ödül (şeker, ekran, para) pazarlığı yapmadan, başarma mutluluğuyla yerine getirir.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">8</td>
+          <td><strong>Öz-Yeterlilik & Özgüven</strong></td>
+          <td>Aile içinde alınan kararlarda kendi fikrini ve sorumluluk tercihini özgüvenle ifade eder.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">9</td>
+          <td><strong>Aile İçi İletişim (T)</strong></td>
+          <td>Evde görevlerin yapılması için sürekli "Yaptın mı? Hadi çabuk ol!" diye uyarmak zorunda kalırım. <em>(Ters)</em></td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">10</td>
+          <td><strong>Aile İçi İletişim (T)</strong></td>
+          <td>Sorumlulukların yapılmaması nedeniyle evde sık sık gerginlik veya inatlaşma yaşanır. <em>(Ters)</em></td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:10px; border:1px solid #cbd5e1; padding:8px 12px; border-radius:6px; background:#f0fdf4; font-size:9pt;">
+      <strong>Kısa Veli Onam Beyanı:</strong> Okulumuz TÜBİTAK 4006-B Bilim Fuarı projesi kapsamında 4 haftalık "Özgüven ve Sorumluluk Rehberi" aile uygulamasına gönüllü olarak katılmayı ve anonim gözlem verilerinin bilimsel istatistiklerde kullanılmasını onaylıyorum.<br>
+      <div style="display:flex; justify-content:space-between; margin-top:6px;">
+        <span><strong>Günde Ortalama Hatırlatma/Uyarı Sayınız:</strong> Günde ...... kez</span>
+        <span><strong>Tarih & Veli İmzası:</strong> .................................</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Dijital Pomodoro Tasarım Prototipi & Ön Test - Son Test Analiz Paneli</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #9f1239, #e11d48);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 { margin: 0; font-size: 1.35rem; }
+    .header p { margin: 4px 0 0 0; opacity: 0.92; font-size: 0.9rem; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-white { background: white; color: #9f1239; }
+    .btn-green { background: #10b981; color: white; }
+    .btn-red { background: #ef4444; color: white; }
+    .btn-blue { background: #2563eb; color: white; }
+
+    /* PROTOTİP BÖLÜMÜ (FUAR STANDI EKRANI) */
+    .prototype-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 850px) {
+      .prototype-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.1rem;
+      color: #9f1239;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .timer-display {
+      text-align: center;
+      padding: 16px;
+      background: #fff1f2;
+      border: 2px solid #fecdd3;
+      border-radius: 12px;
+    }
+    .timer-mode {
+      font-weight: 700;
+      color: #be123c;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+    .timer-clock {
+      font-size: 3.6rem;
+      font-weight: 800;
+      color: #881337;
+      margin: 8px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .parking-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .parking-list li {
+      background: #f8fafc;
+      border-left: 4px solid #e11d48;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* İSTATİSTİK KARTLARI */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border-top: 4px solid #e11d48;
+    }
+    .stat-card .label { font-size: 0.78rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .stat-card .value { font-size: 1.55rem; font-weight: 800; color: #0f172a; margin: 6px 0 2px 0; }
+    .stat-card .sub { font-size: 0.8rem; color: #475569; }
+
+    .entry-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .entry-form label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; }
+    .entry-form input, .entry-form select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 260px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      text-align: center;
+    }
+    th { background: #f8fafc; color: #9f1239; }
+    .report-box {
+      background: #fff1f2;
+      border-left: 4px solid #e11d48;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>🍅 TÜBİTAK 4006-B Dijital Pomodoro & Dikkat Otoparkı Tasarım Prototipi + Veri Analizi</h1>
+        <p>Fuar standında jüriye canlı gösterilebilecek dijital zaman yönetimi aracı ve Ön Test / Son Test analiz paneli</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn-white" onclick="loadSample()">🔄 Örnek Veri Yükle</button>
+        <button class="btn-green" onclick="exportCSV()">📥 Excel (CSV) İndir</button>
+        <button class="btn-white" onclick="window.print()">🖨️ Raporu Yazdır</button>
+      </div>
+    </div>
+
+    <!-- ÜST BÖLÜM: CANLI TASARIM PROTOTİPİ -->
+    <div class="prototype-grid">
+      <div class="card" style="margin-bottom:0;">
+        <h2>⏱️ Canlı Dijital Pomodoro Sayacı (25+5 Odaklanma Modülü)</h2>
+        <div class="timer-display">
+          <div class="timer-mode" id="timerMode">ODAKLANMA SEANSI (25 DAKİKA)</div>
+          <div class="timer-clock" id="timerClock">25:00</div>
+          <div class="btn-group" style="justify-content:center; margin-top:10px;">
+            <button class="btn-green" onclick="startTimer()">▶️ Başlat</button>
+            <button class="btn-red" onclick="pauseTimer()">⏸️ Duraklat</button>
+            <button class="btn-blue" onclick="setMode(25, 'ODAKLANMA SEANSI (25 DAKİKA)')">🍅 25 Dk Odak</button>
+            <button class="btn-blue" onclick="setMode(5, 'KISA MOLA (5 DAKİKA)')">☕ 5 Dk Mola</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h2>🅿️ Dijital "Dikkat Dağıtıcı Otoparkı" (Zihin Boşaltma Kutusu)</h2>
+        <p style="font-size:0.84rem; color:#475569; margin:0 0 8px 0;">
+          Ders çalışırken aklına gelen <em>"Mesaj geldi mi?, Şu konuyu yetiştirecek miyim?"</em> gibi kaygı ve bölünme düşüncelerini buraya park et, 25 dakika bitene kadar dersten kopma!
+        </p>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="parkInput" placeholder="Aklına takılan düşünceyi buraya yaz ve park et..." style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+          <button class="btn-red" onclick="addParkItem()">+ Park Et</button>
+        </div>
+        <ul class="parking-list" id="parkingList">
+          <li><span>📱 "Acaba sınıf grubuna yeni mesaj yazıldı mı?" (Mola zilinde bakılacak)</span></li>
+          <li><span>📚 "Matematik ödevinin 2. sayfasını çantaya koymayı unuttum mu?"</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ÖZET İSTATİSTİK KARTLARI (ÖN TEST VS SON TEST) -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Uygulama Grubu (N)</div>
+        <div class="value" id="stN">0</div>
+        <div class="sub">3 Haftalık Pomodoro Uygulaması</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#10b981;">
+        <div class="label">Günlük Net Çalışma Süresi</div>
+        <div class="value" id="stStudy">0 → 0 dk</div>
+        <div class="sub" id="stStudySub">Ön Test vs Son Test Ortalaması</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#2563eb;">
+        <div class="label">Zaman Yönetimi Puanı (5-25)</div>
+        <div class="value" id="stTime">0 → 0</div>
+        <div class="sub" id="stTimeSub">Planlı çalışma istikrarı artışı</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#8b5cf6;">
+        <div class="label">Sınav Kaygısı Puanı (5-25)</div>
+        <div class="value" id="stAnx">0 → 0</div>
+        <div class="sub" id="stAnxSub">Yetiştirememe kaygısındaki düşüş</div>
+      </div>
+    </div>
+
+    <!-- VERİ EKLEME FORMU -->
+    <div class="card">
+      <h2>➕ Öğrenci Ön Test – Son Test Verisi Ekle</h2>
+      <div class="entry-form">
+        <div>
+          <label>Sınıf</label>
+          <select id="fGrade">
+            <option value="9">9. Sınıf</option>
+            <option value="10">10. Sınıf</option>
+            <option value="11">11. Sınıf</option>
+            <option value="12">12. Sınıf</option>
+            <option value="8">8. Sınıf (LGS)</option>
+          </select>
+        </div>
+        <div>
+          <label>Ön Test Çalışma (Dk)</label>
+          <input type="number" id="fPreMin" value="50">
+        </div>
+        <div>
+          <label>Son Test Çalışma (Dk)</label>
+          <input type="number" id="fPostMin" value="115">
+        </div>
+        <div>
+          <label>Ön Test Zaman Yön. (5-25)</label>
+          <input type="number" min="5" max="25" id="fPreTime" value="11">
+        </div>
+        <div>
+          <label>Son Test Zaman Yön. (5-25)</label>
+          <input type="number" min="5" max="25" id="fPostTime" value="20">
+        </div>
+        <div>
+          <label>Ön Test Kaygı (5-25)</label>
+          <input type="number" min="5" max="25" id="fPreAnx" value="21">
+        </div>
+        <div>
+          <label>Son Test Kaygı (5-25)</label>
+          <input type="number" min="5" max="25" id="fPostAnx" value="13">
+        </div>
+        <div>
+          <button class="btn-green" style="width:100%;" onclick="addStudent()">+ Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAFİKLER -->
+    <div class="prototype-grid">
+      <div class="card" style="margin-bottom:0;">
+        <h2>📊 Grafik 1: Ön Test vs. Son Test Zaman Yönetimi ve Sınav Kaygısı (5-25 Puan)</h2>
+        <canvas id="scaleChart" width="540" height="260"></canvas>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>📈 Grafik 2: Günlük Kesintisiz Odaklanma Süresi Artışı (Dakika/Gün)</h2>
+        <canvas id="minChart" width="540" height="260"></canvas>
+      </div>
+    </div>
+
+    <!-- OTOMATİK RAPOR -->
+    <div class="card">
+      <h2>📝 Poster İçin Otomatik Deneysel Bulgu Metni</h2>
+      <div class="report-box" id="reportText"></div>
+    </div>
+
+    <!-- TABLO -->
+    <div class="card">
+      <h2>📋 Ön Test – Son Test Öğrenci Veri Tablosu</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Sınıf</th>
+              <th>Ön Test Süre (Dk)</th>
+              <th>Son Test Süre (Dk)</th>
+              <th>Ön Test Zaman Yön.</th>
+              <th>Son Test Zaman Yön.</th>
+              <th>Ön Test Sınav Kaygısı</th>
+              <th>Son Test Sınav Kaygısı</th>
+              <th>Kaygı Değişimi</th>
+              <th>Sil</th>
+            </tr>
+          </thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // POMODORO TIMER
+    let timerSec = 25 * 60;
+    let timerInterval = null;
+
+    function updateClockDisplay() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerClock').textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSec > 0) {
+          timerSec--;
+          updateClockDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          alert('🍅 Pomodoro tamamlandı! Çizelgende bir halkayı boya ve 5 dakika mola ver.');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function setMode(mins, title) {
+      pauseTimer();
+      timerSec = mins * 60;
+      document.getElementById('timerMode').textContent = title;
+      updateClockDisplay();
+    }
+
+    function addParkItem() {
+      const inp = document.getElementById('parkInput');
+      if (!inp.value.trim()) return;
+      const li = document.createElement('li');
+      li.innerHTML = `<span>📌 ${inp.value}</span>`;
+      document.getElementById('parkingList').prepend(li);
+      inp.value = '';
+    }
+
+    // VERİ ANALİZİ
+    let data = [];
+    const sampleData = [
+      { grade: '12', preMin: 50, postMin: 120, preTime: 10, postTime: 21, preAnx: 22, postAnx: 13 },
+      { grade: '12', preMin: 60, postMin: 125, preTime: 12, postTime: 22, preAnx: 20, postAnx: 12 },
+      { grade: '11', preMin: 45, postMin: 100, preTime: 11, postTime: 19, preAnx: 21, postAnx: 14 },
+      { grade: '11', preMin: 40, postMin: 95,  preTime: 9,  postTime: 18, preAnx: 23, postAnx: 15 },
+      { grade: '10', preMin: 55, postMin: 110, preTime: 13, postTime: 20, preAnx: 19, postAnx: 12 },
+      { grade: '10', preMin: 35, postMin: 90,  preTime: 8,  postTime: 17, preAnx: 22, postAnx: 14 },
+      { grade: '9',  preMin: 50, postMin: 105, preTime: 12, postTime: 20, preAnx: 18, postAnx: 11 },
+      { grade: '12', preMin: 65, postMin: 140, preTime: 14, postTime: 23, preAnx: 21, postAnx: 13 },
+      { grade: '11', preMin: 50, postMin: 115, preTime: 11, postTime: 21, preAnx: 20, postAnx: 13 },
+      { grade: '12', preMin: 55, postMin: 130, preTime: 12, postTime: 22, preAnx: 22, postAnx: 12 }
+    ];
+
+    function avg(arr) {
+      return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+    }
+
+    function addStudent() {
+      data.push({
+        grade: document.getElementById('fGrade').value,
+        preMin: parseFloat(document.getElementById('fPreMin').value) || 0,
+        postMin: parseFloat(document.getElementById('fPostMin').value) || 0,
+        preTime: parseFloat(document.getElementById('fPreTime').value) || 5,
+        postTime: parseFloat(document.getElementById('fPostTime').value) || 5,
+        preAnx: parseFloat(document.getElementById('fPreAnx').value) || 5,
+        postAnx: parseFloat(document.getElementById('fPostAnx').value) || 5
+      });
+      renderAll();
+    }
+
+    function delStudent(i) {
+      data.splice(i, 1);
+      renderAll();
+    }
+
+    function loadSample() {
+      data = JSON.parse(JSON.stringify(sampleData));
+      renderAll();
+    }
+
+    function renderAll() {
+      const tb = document.getElementById('tBody');
+      tb.innerHTML = '';
+      data.forEach((d, i) => {
+        const diffAnx = d.postAnx - d.preAnx;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${d.grade}. Sınıf</td>
+          <td>${d.preMin} dk</td>
+          <td><strong>${d.postMin} dk</strong></td>
+          <td>${d.preTime}</td>
+          <td><strong>${d.postTime}</strong></td>
+          <td>${d.preAnx}</td>
+          <td><strong>${d.postAnx}</strong></td>
+          <td style="color:${diffAnx < 0 ? '#16a34a' : '#dc2626'}; font-weight:700;">${diffAnx} puan</td>
+          <td><button class="btn-red" style="padding:4px 8px; font-size:0.75rem;" onclick="delStudent(${i})">Sil</button></td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      const n = data.length;
+      document.getElementById('stN').textContent = n;
+      if (!n) return;
+
+      const mPreMin = avg(data.map(d => d.preMin));
+      const mPostMin = avg(data.map(d => d.postMin));
+      const mPreTime = avg(data.map(d => d.preTime));
+      const mPostTime = avg(data.map(d => d.postTime));
+      const mPreAnx = avg(data.map(d => d.preAnx));
+      const mPostAnx = avg(data.map(d => d.postAnx));
+
+      const pctMin = (((mPostMin - mPreMin) / mPreMin) * 100).toFixed(0);
+      const pctAnx = (((mPreAnx - mPostAnx) / mPreAnx) * 100).toFixed(0);
+
+      document.getElementById('stStudy').textContent = `${mPreMin.toFixed(0)} → ${mPostMin.toFixed(0)} dk`;
+      document.getElementById('stStudySub').textContent = `Günlük odaklanma süresinde %${pctMin} artış`;
+      document.getElementById('stTime').textContent = `${mPreTime.toFixed(1)} → ${mPostTime.toFixed(1)}`;
+      document.getElementById('stAnx').textContent = `${mPreAnx.toFixed(1)} → ${mPostAnx.toFixed(1)}`;
+      document.getElementById('stAnxSub').textContent = `Sınav kaygısı puanında %${pctAnx} düşüş`;
+
+      drawScaleChart(mPreTime, mPostTime, mPreAnx, mPostAnx);
+      drawMinChart(mPreMin, mPostMin);
+
+      document.getElementById('reportText').innerHTML = `
+        <strong>DENEYSEL BULGU ÖZETİ (Postere Yapıştırılabilir):</strong> Tasarlanan <em>"Pomodoro Odaklanma Çizelgesi ve Dikkat Dağıtıcı Otoparkı Kiti"</em>ni 3 hafta boyunca düzenli kullanan <strong>N=${n}</strong> öğrencinin Ön Test ve Son Test verileri karşılaştırılmıştır. Uygulama öncesinde günlük ortalama kesintisiz çalışma süresi <strong>${mPreMin.toFixed(0)} dakika</strong> iken, uygulama sonunda <strong>%${pctMin} artışla ${mPostMin.toFixed(0)} dakikaya</strong> yükselmiştir. Öğrencilerin Zaman Yönetimi İstikrarı puan ortalaması <strong>${mPreTime.toFixed(1)}</strong>'den <strong>${mPostTime.toFixed(1)}</strong>'e çıkarken; konuları yetiştirememe kaynaklı Sınav Kaygısı puan ortalaması <strong>${mPreAnx.toFixed(1)}</strong>'den <strong>%${pctAnx} oranında azalarak ${mPostAnx.toFixed(1)}</strong>'e gerilemiştir.
+      `;
+    }
+
+    function drawScaleChart(preT, postT, preA, postA) {
+      const c = document.getElementById('scaleChart');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const padL = 50, padB = 40, padT = 30, h = c.height - padT - padB;
+
+      // Y ekseni 0..25
+      for (let v = 0; v <= 25; v += 5) {
+        const y = padT + h - (v / 25) * h;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px Segoe UI';
+        ctx.fillText(v, 22, y + 4);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(c.width - 20, y); ctx.stroke();
+      }
+
+      const bars = [
+        { label: 'Zaman Yön. (Ön Test)', val: preT, col: '#93c5fd', x: 90 },
+        { label: 'Zaman Yön. (Son Test)', val: postT, col: '#2563eb', x: 180 },
+        { label: 'Sınav Kaygısı (Ön Test)', val: preA, col: '#e11d48', x: 310 },
+        { label: 'Sınav Kaygısı (Son Test)', val: postA, col: '#10b981', x: 400 }
+      ];
+
+      bars.forEach(b => {
+        const bh = (b.val / 25) * h;
+        ctx.fillStyle = b.col;
+        ctx.fillRect(b.x, padT + h - bh, 55, bh);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Segoe UI';
+        ctx.fillText(b.val.toFixed(1), b.x + 14, padT + h - bh - 6);
+        ctx.font = '10.5px Segoe UI';
+        ctx.fillText(b.label, b.x - 18, padT + h + 20);
+      });
+    }
+
+    function drawMinChart(preM, postM) {
+      const c = document.getElementById('minChart');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const maxV = Math.max(150, Math.ceil(postM + 20));
+      const padL = 55, padB = 40, padT = 30, h = c.height - padT - padB;
+
+      const items = [
+        { label: 'Uygulama Öncesi (Ön Test)', val: preM, col: '#f59e0b', x: 120 },
+        { label: '3 Hafta Sonrası (Son Test)', val: postM, col: '#10b981', x: 310 }
+      ];
+
+      items.forEach(it => {
+        const bh = (it.val / maxV) * h;
+        ctx.fillStyle = it.col;
+        ctx.fillRect(it.x, padT + h - bh, 85, bh);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 13px Segoe UI';
+        ctx.fillText(it.val.toFixed(0) + ' Dk', it.x + 18, padT + h - bh - 8);
+        ctx.font = '12px Segoe UI';
+        ctx.fillText(it.label, it.x - 22, padT + h + 22);
+      });
+    }
+
+    function exportCSV() {
+      let csv = '\uFEFFOgrenci_No;Sinif;On_Test_Calisma_Dk;Son_Test_Calisma_Dk;On_Test_Zaman_Yonetimi;Son_Test_Zaman_Yonetimi;On_Test_Sinav_Kaygisi;Son_Test_Sinav_Kaygisi\n';
+      data.forEach((d, i) => {
+        csv += `${i + 1};${d.grade};${d.preMin};${d.postMin};${d.preTime};${d.postTime};${d.preAnx};${d.postAnx}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tubitak_4006b_pomodoro_ontest_sontest.csv';
+      a.click();
+    }
+
+    window.onload = () => loadSample();
+  </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Bilim Fuarı Hazır Poster Taslağı</title>
+  <style>
+    @page {
+      size: A3 landscape;
+      margin: 10mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .no-print {
+      max-width: 1200px;
+      margin: 0 auto 14px auto;
+      background: #0f172a;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .no-print button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .poster {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border: 4px solid #1e3a8a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .poster-header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: white;
+      padding: 20px 28px;
+      text-align: center;
+      border-bottom: 4px solid #f59e0b;
+    }
+    .poster-header .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    .poster-header h1 {
+      margin: 4px 0;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
+    }
+    .poster-header p {
+      margin: 4px 0 0 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 16px;
+      padding: 18px;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .box h3 {
+      margin: 0 0 8px 0;
+      font-size: 0.98rem;
+      color: #ffffff;
+      background: #1e3a8a;
+      padding: 6px 10px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+    .box p, .box li {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0 0 6px 0;
+    }
+    .box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .highlight {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .mini-stat {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #dc2626;
+    }
+    .mini-stat span {
+      font-size: 0.75rem;
+      color: #475569;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print { display: none; }
+      .poster { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <strong>💡 İpucu:</strong> Poster üzerindeki tüm metinlere tıklayarak kendi okul adınızı ve gerçek anket sonuçlarınızı doğrudan düzenleyebilirsiniz (<code>contenteditable</code> aktiftir).
+    </div>
+    <button onclick="window.print()">🖨️ Posteri PDF Kaydet / Yazdır</button>
+  </div>
+
+  <div class="poster" contenteditable="true">
+    <div class="poster-header">
+      <div class="badge">TÜBİTAK 4006-B BİLİM FUARI — ARAŞTIRMA PROJESİ (PSİKOLOJİ / PDR)</div>
+      <h1>AKILLI TELEFON KULLANIM ALIŞKANLIKLARININ AKRAN İLİŞKİLERİ, EMPATİ VE SINAV ODAKLANMASI ÜZERİNDEKİ ETKİSİ</h1>
+      <p><strong>Danışman Öğretmen:</strong> [Rehber Öğretmen Adı Soyadı] &nbsp;|&nbsp; <strong>Proje Öğrencileri:</strong> [Öğrenci Adları] &nbsp;|&nbsp; <strong>Okul:</strong> [Okul Adınız]</p>
+    </div>
+
+    <div class="poster-grid">
+      <!-- SOL SÜTUN -->
+      <div class="col">
+        <div class="box">
+          <h3>1. Proje Özeti ve Amaç</h3>
+          <p>
+            Dijital ekranların günlük yaşamın merkezine yerleşmesi, gençlerin yüz yüze iletişim pratiklerini ve akademik odaklanma süreçlerini doğrudan etkilemektedir.
+          </p>
+          <p>
+            <strong>Amacımız:</strong> Öğrencilerin gerçek günlük ekran süreleri ve sosyal medyada gelişmeleri kaçırma korkusu (FOMO) ile yüz yüze akran ilişkilerindeki empatik eğilim ve sınav kaygısı düzeyleri arasındaki ilişkiyi inceleyerek okulumuzda sağlıklı bir <em>"Dijital Denge Farkındalığı"</em> oluşturmaktır.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>2. Araştırma Hipotezleri</h3>
+          <ul>
+            <li><strong>H1:</strong> Öğrencilerin telefon ayarlarından doğrulanan gerçek ekran süreleri, kendi tahmin ettikleri süreden anlamlı düzeyde daha yüksektir <em>(Dijital Körlük)</em>.</li>
+            <li><strong>H2:</strong> Günlük ekran kullanım süresi arttıkça yüz yüze akran empatisi puanları azalmaktadır.</li>
+            <li><strong>H3:</strong> Gelişmeleri kaçırma korkusu (FOMO) puanları arttıkça ders çalışma bölünmesi ve sınav kaygısı puanları artmaktadır.</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>3. Yöntem</h3>
+          <ul>
+            <li><strong>Araştırma Modeli:</strong> Nicel İlişkisel Tarama Modeli</li>
+            <li><strong>Örneklem:</strong> Okulumuzda öğrenim gören 100 gönüllü öğrenci</li>
+            <li><strong>Veri Toplama Araçları:</strong>
+              <br>1) Gerçek Ekran Süresi Kayıt Formu (Ayarlar &gt; Dijital Denge)
+              <br>2) Akran İletişimi ve Empatik Eğilim Ölçeği
+              <br>3) FOMO ve Sınav Odaklanma Ölçeği
+            </li>
+            <li><strong>Veri Analizi:</strong> Aritmetik ortalama, yüzde ve Pearson Korelasyon Analizi (r).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ORTA SÜTUN -->
+      <div class="col">
+        <div class="box">
+          <h3>4. Bulgular ve İstatistiksel Analiz</h3>
+          <div class="stat-row">
+            <div class="mini-stat">
+              <strong style="color:#f59e0b;">2,5 Saat</strong>
+              <span>Öğrencilerin Tahmini Süresi</span>
+            </div>
+            <div class="mini-stat">
+              <strong>4,4 Saat</strong>
+              <span>Gerçek Ekran Süresi (Ayarlar)</span>
+            </div>
+            <div class="mini-stat">
+              <strong style="color:#2563eb;">r = -0,89</strong>
+              <span>Ekran Süresi ↔ Empati İlişkisi</span>
+            </div>
+            <div class="mini-stat">
+              <strong style="color:#7c3aed;">r = +0,96</strong>
+              <span>FOMO ↔ Sınav Kaygısı İlişkisi</span>
+            </div>
+          </div>
+
+          <p style="margin-top:8px;"><strong>Ekran Süresi Gruplarına Göre Puan Karşılaştırması:</strong></p>
+          <table style="width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:4px;" border="1" bordercolor="#cbd5e1" cellpadding="5">
+            <tr style="background:#f1f5f9; font-weight:bold;">
+              <td>Günlük Ekran Süresi Grubu</td>
+              <td align="center">Empati Ort. (5-25)</td>
+              <td align="center">FOMO Ort. (3-15)</td>
+              <td align="center">Kaygı Ort. (4-20)</td>
+            </tr>
+            <tr>
+              <td>0 - 3 Saat (Düşük Kullanım)</td>
+              <td align="center" style="color:#16a34a; font-weight:bold;">22,7</td>
+              <td align="center">5,0</td>
+              <td align="center" style="color:#16a34a; font-weight:bold;">7,3</td>
+            </tr>
+            <tr>
+              <td>3 - 5 Saat (Orta Kullanım)</td>
+              <td align="center">16,3</td>
+              <td align="center">11,3</td>
+              <td align="center">15,3</td>
+            </tr>
+            <tr>
+              <td>5+ Saat (Yüksek Kullanım)</td>
+              <td align="center" style="color:#dc2626; font-weight:bold;">12,0</td>
+              <td align="center">13,3</td>
+              <td align="center" style="color:#dc2626; font-weight:bold;">18,0</td>
+            </tr>
+          </table>
+
+          <div class="highlight">
+            <strong>Temel Bulgu:</strong> Öğrenciler ekran başında geçirdikleri süreyi gerçekte olduğundan ortalama <strong>1,9 saat daha az</strong> tahmin etmektedir. Günlük 5 saatin üzerinde ekran kullanan öğrencilerde yüz yüze göz teması ve empati puanları belirgin şekilde düşerken, bildirim kaynaklı sınav kaygısı artmaktadır.
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>5. En Çok Vakit Geçirilen Dijital Alanlar</h3>
+          <ul>
+            <li><strong>%55 Sosyal Medya ve Kısa Videolar (Reels/Shorts/TikTok):</strong> Dikkat süresini en çok bölen alan.</li>
+            <li><strong>%22 Mobil Oyunlar:</strong> Uyku saatini geciktiren temel etken.</li>
+            <li><strong>%13 Mesajlaşma Uygulamaları</strong></li>
+            <li><strong>%10 Eğitim ve İçerik Araştırması</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SAĞ SÜTUN -->
+      <div class="col">
+        <div class="box">
+          <h3>6. Sonuç ve Tartışma</h3>
+          <p>
+            Araştırma bulgularımız, kontrolsüz ekran süresinin yalnızca zaman kaybına yol açmadığını; aynı zamanda teneffüslerde yüz yüze akran etkileşimini zayıflatarak duygusal ifadeleri okuma (empati) becerisini körelttiğini göstermektedir.
+          </p>
+          <p>
+            Ayrıca ders çalışma sırasında telefonun masada görünür konumda olması bile <strong>FOMO (Gelişmeleri Kaçırma Korkusu)</strong> tetiklemekte ve öğrencinin bilişsel odaklanmasını bölerek sınav kaygısını beslemektedir.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>7. Okulumuz İçin Geliştirilen Rehberlik Önerileri</h3>
+          <ul>
+            <li><strong>Farkındalık Adımı:</strong> Haftalık <em>"Dijital Denge Öz-Kontrol"</em> çizelgesi ile tahmin ve gerçek süre farkının takip edilmesi.</li>
+            <li><strong>Akademik Odaklanma:</strong> Ders çalışırken telefonun başka odada bırakıldığı <strong>"25 Dakika Bildirimsiz Pomodoro"</strong> kuralının uygulanması.</li>
+            <li><strong>Akran İletişimi:</strong> Okul içinde <em>"Göz Teması ve Empati Görev Kartları"</em> ile teneffüslerde yüz yüze paylaşımın desteklenmesi.</li>
+            <li><strong>Uyku Hijyeni:</strong> Uykudan 45 dakika önce ekran kullanımının sonlandırılması.</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>8. Kaynakça</h3>
+          <p style="font-size:0.75rem; color:#475569;">
+            • Przybylski, A. K., et al. (2013). Motivational, emotional, and behavioral correlates of fear of missing out. <em>Computers in Human Behavior</em>.<br>
+            • Dökmen, Ü. (1988). Empatinin yeni bir modele dayanılarak ölçülmesi. <em>Eğitim Bilimleri Fakültesi Dergisi</em>.<br>
+            • TÜBİTAK 4006 Bilim Fuarları Destekleme Programı Usul ve Esasları.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

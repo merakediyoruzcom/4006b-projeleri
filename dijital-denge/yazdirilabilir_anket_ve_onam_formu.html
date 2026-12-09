@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Yazdırılabilir Anket, Onam ve Stand Kartları</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+    .no-print-bar {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .no-print-bar button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 10pt;
+    }
+    .no-print-bar button:hover {
+      background: #2563eb;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: white;
+      padding: 14mm;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      page-break-after: always;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+    .header-box {
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .header-box h2 {
+      margin: 0;
+      font-size: 13pt;
+      text-transform: uppercase;
+    }
+    .header-box p {
+      margin: 4px 0 0 0;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+    .section-title {
+      background: #eff6ff;
+      border-left: 4px solid #1d4ed8;
+      padding: 5px 10px;
+      font-weight: 700;
+      font-size: 10.5pt;
+      margin: 10px 0 8px 0;
+      color: #1e3a8a;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 9.5pt;
+      margin-bottom: 10px;
+    }
+    .form-item {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      border-radius: 4px;
+    }
+    .form-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    table.scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin-top: 6px;
+    }
+    table.scale-table th, table.scale-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+    }
+    table.scale-table th {
+      background: #f8fafc;
+      text-align: center;
+      font-weight: 700;
+    }
+    table.scale-table td.center {
+      text-align: center;
+      width: 34px;
+      font-size: 11pt;
+    }
+    .consent-slip {
+      border: 2px dashed #64748b;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 10pt;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .task-card {
+      border: 2px dashed #1e3a8a;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .task-card h4 {
+      margin: 0 0 6px 0;
+      color: #1d4ed8;
+      font-size: 10.5pt;
+    }
+    .task-card p {
+      margin: 0;
+      font-size: 9.5pt;
+    }
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .no-print-bar {
+        display: none;
+      }
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div>
+      <strong>TÜBİTAK 4006-B Baskı Paketi:</strong> Sayfa 1: Öğrenci Anketi | Sayfa 2: Veli Onam (2'li Kesilebilir) | Sayfa 3: Stand Görev Kartları
+    </div>
+    <button onclick="window.print()">🖨️ Yazdır / PDF Kaydet (Ctrl+P)</button>
+  </div>
+
+  <!-- SAYFA 1: ÖĞRENCİ ANKET VE ÖLÇEK FORMU -->
+  <div class="page">
+    <div class="header-box">
+      <h2>TÜBİTAK 4006-B BİLİM FUARI ARAŞTIRMA PROJESİ VERİ TOPLAMA FORMU</h2>
+      <p>Dijital Alışkanlıklar, Akran İletişimi (Empati) ve Gelişmeleri Kaçırma Korkusu (FOMO) Araştırması</p>
+    </div>
+
+    <p style="font-size: 9pt; margin: 0 0 8px 0; color: #334155;">
+      <strong>Sevgili Öğrenci,</strong> Bu form bilimsel bir araştırma projesi için hazırlanmıştır. İsim yazmanıza gerek yoktur. Lütfen soruları içtenlikle yanıtlayınız. Katkınız için teşekkür ederiz. <em>(Okul PDR Servisi & Proje Ekibi)</em>
+    </p>
+
+    <div class="section-title">BÖLÜM 1: KİŞİSEL BİLGİ VE DİJİTAL EKRAN SÜRESİ FORMU</div>
+    <div class="form-grid">
+      <div class="form-item">
+        <strong>1. Sınıf Düzeyiniz ve Cinsiyetiniz:</strong>
+        Sınıf: [  ] 9  [  ] 10  [  ] 11  [  ] 12 &nbsp;&nbsp;|&nbsp;&nbsp; [  ] Kız  [  ] Erkek
+      </div>
+      <div class="form-item">
+        <strong>2. Tahmini Günlük Ekran Süreniz:</strong>
+        Ayarlara bakmadan tahmininiz: Günde ortalama ......... saat
+      </div>
+      <div class="form-item">
+        <strong>3. Gerçek Günlük Ekran Süreniz (Ayarlar > Dijital Denge):</strong>
+        Son 7 günlük ortalama: ......... saat ......... dakika<br>
+        [  ] 0-2 Saat &nbsp; [  ] 2-4 Saat &nbsp; [  ] 4-6 Saat &nbsp; [  ] 6+ Saat
+      </div>
+      <div class="form-item">
+        <strong>4. En Çok Vakit Geçirdiğiniz Dijital Alan (Tek seçim):</strong>
+        [  ] Sosyal Medya / Kısa Video &nbsp; [  ] Oyun<br>
+        [  ] Mesajlaşma &nbsp; [  ] Eğitim / Araştırma
+      </div>
+      <div class="form-item" style="grid-column: span 2;">
+        <strong>5. Ders çalışırken telefonunuz genellikle nerede durur?</strong>
+        [  ] Masamda bildirimler açık &nbsp;&nbsp; [  ] Masamda sessizde ama ekran görünür &nbsp;&nbsp; [  ] Başka odada / çantada / kapalı
+      </div>
+    </div>
+
+    <div class="section-title">BÖLÜM 2: DİJİTAL ALIŞKANLIKLAR, EMPATİ VE FOMO ÖLÇEĞİ</div>
+    <p style="font-size: 8.8pt; margin: 0 0 4px 0;">
+      <strong>Puanlama:</strong> (1) Hiç Katılmıyorum &nbsp;|&nbsp; (2) Katılmıyorum &nbsp;|&nbsp; (3) Kararsızım &nbsp;|&nbsp; (4) Katılıyorum &nbsp;|&nbsp; (5) Tamamen Katılıyorum
+    </p>
+
+    <table class="scale-table">
+      <thead>
+        <tr>
+          <th style="width: 28px;">No</th>
+          <th style="text-align: left;">İfadeler</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td>Arkadaşlarım benimle konuşurken telefonuma bakmak yerine göz teması kurarım.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td>Bir arkadaşımın yüz ifadesinden veya ses tonundan üzgün olduğunu hemen anlarım.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td>Sosyal medyada mesajlaşmak, yüz yüze konuşmaktan daha kolay ve rahat geliyor. <em>(T)</em></td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td>Teneffüslerde arkadaşlarımla sohbet etmek yerine telefondaki bildirimlere bakmayı tercih ederim. <em>(T)</em></td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td>Arkadaşlarımla fikir ayrılığı yaşadığımda kendimi onların yerine koyarak çözüm ararım.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td>Sosyal medyaya bir süre giremediğimde arkadaşlarımın neler yaptığını kaçırıyormuşum gibi huzursuz olurum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">7</td>
+          <td>Arkadaşlarımın bensiz eğlendiği paylaşımları görmek moralimi bozar.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">8</td>
+          <td>Ders çalışırken "Acaba yeni bir mesaj veya paylaşım var mı?" düşüncesiyle telefonumu sık sık kontrol ederim.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">9</td>
+          <td>Telefonda geçirdiğim süreden sonra derse oturduğumda konuya odaklanmakta zorlanırım.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">10</td>
+          <td>Sosyal medyada başkalarının başarı veya çalışma paylaşımlarını görmek sınav kaygımı artırır.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">11</td>
+          <td>Gün sonunda ekranda çok vakit geçirdiğimi fark ettiğimde yetiştirememe korkusu ve suçluluk hissederim.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">12</td>
+          <td>Sınav yaklaştıkça dikkatimi toplayamadığım için başarısız olacağımdan endişelenirim.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 10px; border: 1px solid #cbd5e1; padding: 6px 10px; font-size: 8.5pt; background: #f8fafc; display: flex; justify-content: space-between;">
+      <span><strong>Proje Ekibi Kodlama Alanı (Öğrenci doldurmaz):</strong> Anket No: ........</span>
+      <span>Empati (1-5): ...... / 25</span>
+      <span>FOMO (6-8): ...... / 15</span>
+      <span>Kaygı (9-12): ...... / 20</span>
+    </div>
+  </div>
+
+  <!-- SAYFA 2: VELİ ONAM FORMU (1 SAYFADA 2 ADET - KAĞIT TASARRUFLU) -->
+  <div class="page">
+    <div class="consent-slip">
+      <div class="header-box">
+        <h2>VELİ İZİN (ONAM) VE BİLGİLENDİRME FORMU</h2>
+        <p>TÜBİTAK 4006-B Bilim Fuarı — Rehberlik ve Psikolojik Danışmanlık Araştırma Projesi</p>
+      </div>
+      <p><strong>Sayın Veli,</strong></p>
+      <p>
+        Okulumuz Rehberlik ve Psikolojik Danışmanlık Servisi danışmanlığında yürütülen TÜBİTAK 4006-B Bilim Fuarı projesi kapsamında, öğrencilerimizin dijital ekran kullanım alışkanlıkları, akran iletişimi ve akademik odaklanma süreçlerini incelemek amacıyla bilimsel bir anket çalışması yapılacaktır.
+      </p>
+      <ul>
+        <li>Çalışma tamamen gönüllülük esasına dayalıdır ve ankette öğrenci kimlik/isim bilgisi yer almayacaktır.</li>
+        <li>Toplanan veriler yalnızca bilimsel proje istatistiklerinde toplu olarak değerlendirilecektir.</li>
+        <li>Uygulama yaklaşık 10 dakika sürecek olup eğitim-öğretim işleyişini aksatmayacaktır.</li>
+      </ul>
+      <p>
+        Velisi bulunduğum <strong>................</strong> sınıfı öğrencisi <strong>............................................................</strong>'nın bu araştırmaya katılmasına:
+      </p>
+      <p style="font-weight: bold; margin: 12px 0;">
+        [ &nbsp; ] İzin veriyorum. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] İzin vermiyorum.
+      </p>
+      <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+        <span><strong>Tarih:</strong> .... / .... / 202..</span>
+        <span><strong>Veli Adı-Soyadı ve İmzası:</strong> ....................................................</span>
+      </div>
+    </div>
+
+    <div style="text-align: center; color: #94a3b8; font-size: 9pt; margin: 14px 0;">✂️ ------------------------------------------------ KESME ÇİZGİSİ ------------------------------------------------ ✂️</div>
+
+    <div class="consent-slip">
+      <div class="header-box">
+        <h2>VELİ İZİN (ONAM) VE BİLGİLENDİRME FORMU</h2>
+        <p>TÜBİTAK 4006-B Bilim Fuarı — Rehberlik ve Psikolojik Danışmanlık Araştırma Projesi</p>
+      </div>
+      <p><strong>Sayın Veli,</strong></p>
+      <p>
+        Okulumuz Rehberlik ve Psikolojik Danışmanlık Servisi danışmanlığında yürütülen TÜBİTAK 4006-B Bilim Fuarı projesi kapsamında, öğrencilerimizin dijital ekran kullanım alışkanlıkları, akran iletişimi ve akademik odaklanma süreçlerini incelemek amacıyla bilimsel bir anket çalışması yapılacaktır.
+      </p>
+      <ul>
+        <li>Çalışma tamamen gönüllülük esasına dayalıdır ve ankette öğrenci kimlik/isim bilgisi yer almayacaktır.</li>
+        <li>Toplanan veriler yalnızca bilimsel proje istatistiklerinde toplu olarak değerlendirilecektir.</li>
+        <li>Uygulama yaklaşık 10 dakika sürecek olup eğitim-öğretim işleyişini aksatmayacaktır.</li>
+      </ul>
+      <p>
+        Velisi bulunduğum <strong>................</strong> sınıfı öğrencisi <strong>............................................................</strong>'nın bu araştırmaya katılmasına:
+      </p>
+      <p style="font-weight: bold; margin: 12px 0;">
+        [ &nbsp; ] İzin veriyorum. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] İzin vermiyorum.
+      </p>
+      <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+        <span><strong>Tarih:</strong> .... / .... / 202..</span>
+        <span><strong>Veli Adı-Soyadı ve İmzası:</strong> ....................................................</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAYFA 3: BİLİM FUARI STANDI BAS-KES GÖREV KARTLARI -->
+  <div class="page">
+    <div class="header-box">
+      <h2>BİLİM FUARI STANDI BAS-KES DİJİTAL DENGE & EMPATİ GÖREV KARTLARI</h2>
+      <p>Bu sayfayı renkli veya karton kağıda çoğaltıp keserek fuar standınızı ziyaret eden öğrencilere/jüriye dağıtabilirsiniz.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="task-card">
+        <h4>🎯 GÖREV 1: Göz Teması Meydan Okuması</h4>
+        <p>Bugün bir teneffüs boyunca telefonunu cebinden hiç çıkarma. Bir sınıf arkadaşına <strong>"Bugün kendini gerçekten nasıl hissediyorsun?"</strong> diye sor ve sadece göz teması kurarak onu dinle.</p>
+      </div>
+      <div class="task-card">
+        <h4>🔕 GÖREV 2: 25 Dakika FOMO Kırıcı</h4>
+        <p>Bugün ders çalışmaya otururken telefonunu başka bir odaya bırak. İlk <strong>25 dakika (1 Pomodoro)</strong> boyunca hiçbir bildirime bakmadan tek bir konuya odaklanmayı dene.</p>
+      </div>
+      <div class="task-card">
+        <h4>🌙 GÖREV 3: Dijital Gün Batımı</h4>
+        <p>Bu akşam uyumadan <strong>45 dakika önce</strong> ekranla vedalaş. Telefonunu yatağının başucuna değil, odanın uzak bir köşesine şarja tak. Sabah zihninin ne kadar dinç uyandığını gözlemle!</p>
+      </div>
+      <div class="task-card">
+        <h4>🤝 GÖREV 4: Emoji Değil, Gerçek Tebessüm</h4>
+        <p>Sosyal medyada bir arkadaşına beğeni veya emoji göndermek yerine, bugün okul koridorunda gördüğün <strong>3 arkadaşına yüz yüze içten bir iltifat et</strong> veya teşekkür söyle.</p>
+      </div>
+      <div class="task-card">
+        <h4>📊 GÖREV 5: Dijital Körlük Testi</h4>
+        <p>Telefonunun <strong>Ayarlar &gt; Dijital Denge / Ekran Süresi</strong> bölümünü aç. En çok vakit alan ilk 2 uygulamaya bak ve yarın için bu uygulamalara <strong>30 dakika daha az</strong> süre sınırı koy.</p>
+      </div>
+      <div class="task-card">
+        <h4>🍽️ GÖREV 6: Ekransız Sofra</h4>
+        <p>Bugün öğle arasında veya akşam yemeğinde masaya telefon koyma kuralı başlat. Yemek boyunca sadece yanındaki insanlarla günün en komik anısını paylaş.</p>
+      </div>
+      <div class="task-card">
+        <h4>🧠 GÖREV 7: Bildirim Diyeti</h4>
+        <p>Acil mesajlaşma dışındaki tüm sosyal medya ve oyun uygulamalarının <strong>sesli/ekran bildirimlerini 24 saatliğine kapat</strong>. Telefonun seni değil, senin telefonu yönettiğini hisset!</p>
+      </div>
+      <div class="task-card">
+        <h4>🌿 GÖREV 8: 5 Duyu Farkındalık Molası</h4>
+        <p>Sınav kaygısı veya ekran yorgunluğu hissettiğinde bahçeye/pencereye çık: Gördüğün 5 şeyi, duyduğun 4 sesi, dokunduğun 3 nesneyi fark et ve 3 derin nefes al.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

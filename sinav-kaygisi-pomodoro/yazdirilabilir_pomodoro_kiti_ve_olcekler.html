@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Yazdırılabilir Pomodoro Tasarım Kiti, Ölçek ve Arabuluculuk Kartları</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+    .no-print-bar {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .no-print-bar button {
+      background: #e11d48;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: white;
+      padding: 13mm;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      page-break-after: always;
+    }
+    .header-box {
+      border-bottom: 3px solid #be123c;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .header-box h2 {
+      margin: 0;
+      font-size: 13pt;
+      color: #9f1239;
+      text-transform: uppercase;
+    }
+    .header-box p {
+      margin: 4px 0 0 0;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+    .section-title {
+      background: #fff1f2;
+      border-left: 4px solid #e11d48;
+      padding: 5px 10px;
+      font-weight: 700;
+      font-size: 10pt;
+      margin: 10px 0 8px 0;
+      color: #9f1239;
+    }
+    table.pomo-table, table.scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin-top: 6px;
+    }
+    table.pomo-table th, table.pomo-table td,
+    table.scale-table th, table.scale-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+    }
+    table.pomo-table th, table.scale-table th {
+      background: #f8fafc;
+      text-align: center;
+      font-weight: 700;
+    }
+    .pomo-circles {
+      font-size: 13pt;
+      letter-spacing: 5px;
+      text-align: center;
+      color: #e11d48;
+    }
+    .parking-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .parking-box {
+      border: 2px dashed #e11d48;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff1f2;
+    }
+    .parking-box h4 {
+      margin: 0 0 6px 0;
+      color: #9f1239;
+      font-size: 10pt;
+    }
+    .lines {
+      line-height: 1.9;
+      font-size: 9pt;
+      color: #475569;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .task-card {
+      border: 2px dashed #0f766e;
+      border-radius: 8px;
+      padding: 11px;
+      background: #f0fdfa;
+    }
+    .task-card h4 {
+      margin: 0 0 6px 0;
+      color: #0f766e;
+      font-size: 10pt;
+    }
+    .task-card p {
+      margin: 0 0 4px 0;
+      font-size: 9pt;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print-bar { display: none; }
+      .page { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div>
+      <strong>TÜBİTAK 4006-B 2. Proje Baskı Paketi:</strong> Sayfa 1: Pomodoro & Dikkat Otoparkı Tasarım Kiti | Sayfa 2: Ön Test-Son Test Ölçeği | Sayfa 3: Akran Arabuluculuğu Kartları
+    </div>
+    <button onclick="window.print()">🖨️ Yazdır / PDF Kaydet (Ctrl+P)</button>
+  </div>
+
+  <!-- SAYFA 1: TASARIM MATERYALİ — POMODORO VE DİKKAT DAĞITICI OTOPARKI ÇALIŞMA FÖYÜ -->
+  <div class="page">
+    <div class="header-box">
+      <h2>🍅 HAFTALIK POMODORO ODAKLANMA VE "DİKKAT OTOPARKI" ÇALIŞMA KİTİ</h2>
+      <p>TÜBİTAK 4006-B Tasarım Projesi Materyali — Öğrenci Kişisel Zaman Yönetimi ve Kaygı Azaltma Föyü</p>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; font-size:9.5pt; background:#f8fafc; border:1px solid #cbd5e1; padding:7px 12px; border-radius:6px; margin-bottom:8px;">
+      <span><strong>Öğrenci Kodu / Rumuzu:</strong> ............................</span>
+      <span><strong>Sınıfı:</strong> ............</span>
+      <span><strong>Uygulama Haftası:</strong> [ ] 1. Hafta &nbsp; [ ] 2. Hafta &nbsp; [ ] 3. Hafta</span>
+    </div>
+
+    <div class="section-title">ADIM 1: NASIL UYGULANIR? (25 DAKİKA TAM ODAK + 5 DAKİKA MOLA)</div>
+    <p style="font-size:9pt; margin:0 0 8px 0;">
+      1) Çalışacağın dersi seç ve zamanlayıcıyı <strong>25 dakikaya</strong> kur. 2) 25 dakika boyunca telefonuna bakma ve masadan kalkma. Aklına takılan bir düşünce gelirse aşağıdaki <strong>"Dikkat Dağıtıcı Otoparkı"</strong> kutusuna not et ve derse devam et. 3) 25 dakika bitince tabloda bir <strong>◯</strong> sembolünü boya ve <strong>5 dakika mola</strong> ver! (4 Pomodoro sonunda 20 dakika uzun mola yap).
+    </p>
+
+    <div class="section-title">ADIM 2: HAFTALIK POMODORO TAKİP ÇİZELGESİ (Her ◯ = 25 Dakika Net Çalışma)</div>
+    <table class="pomo-table">
+      <thead>
+        <tr>
+          <th style="width:85px;">Günler</th>
+          <th>Bugünkü Öncelikli Ders / Konu Hedefim</th>
+          <th style="width:185px;">Tamamlanan Pomodorolar<br><small>(Bitirdikçe Boyayınız)</small></th>
+          <th style="width:90px;">Gün Sonu Kaygı (1-5)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pazartesi</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+        <tr>
+          <td><strong>Salı</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+        <tr>
+          <td><strong>Çarşamba</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+        <tr>
+          <td><strong>Perşembe</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+        <tr>
+          <td><strong>Cuma</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+        <tr>
+          <td><strong>Cumartesi</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯ ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+        <tr>
+          <td><strong>Pazar</strong></td>
+          <td></td>
+          <td class="pomo-circles">◯ ◯ ◯ ◯ &nbsp; ◯ ◯ ◯ ◯</td>
+          <td style="text-align:center;">1 - 2 - 3 - 4 - 5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="parking-grid">
+      <div class="parking-box">
+        <h4>🅿️ DİKKAT DAĞITICI OTOPARKI (Zihin Boşaltma Alanı)</h4>
+        <p style="font-size:8.5pt; margin:0 0 6px 0;">
+          25 dakikalık Pomodoro sırasında aklına gelen <em>"Şu mesajı atmalıyım, şu konuya bakmalıyım, acaba sınavda ne çıkacak?"</em> gibi düşünceleri buraya "park et" ve mola ziline kadar bekle:
+        </p>
+        <div class="lines">
+          1. ..........................................................................................................<br>
+          2. ..........................................................................................................<br>
+          3. ..........................................................................................................<br>
+          4. ..........................................................................................................<br>
+          5. ..........................................................................................................
+        </div>
+      </div>
+
+      <div class="parking-box" style="border-color:#2563eb; background:#eff6ff;">
+        <h4 style="color:#1e3a8a;">🏆 HAFTA SONU ÖZ-DEĞERLENDİRME ÖZETİ</h4>
+        <div class="lines" style="color:#1e293b;">
+          • <strong>Bu hafta boyadığım toplam Pomodoro sayısı:</strong> ........ adet<br>
+          • <strong>Toplam net odaklanma sürem (Adet x 25 dk):</strong> ........ dk<br>
+          • <strong>En verimli çalıştığım gün:</strong> ....................................<br>
+          • <strong>Dikkatimi en çok bölen etken:</strong><br>
+          &nbsp; [ ] Telefon Bildirimi &nbsp; [ ] Yetiştirememe Kaygısı<br>
+          &nbsp; [ ] Yorgunluk &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ ] Ortam Gürültüsü<br>
+          • <strong>Kendime Notum:</strong> ...................................................
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAYFA 2: ÖN TEST - SON TEST SINAV KAYGISI VE ZAMAN YÖNETİMİ ÖLÇEĞİ -->
+  <div class="page">
+    <div class="header-box">
+      <h2>TÜBİTAK 4006-B SINAV KAYGISI VE ZAMAN YÖNETİMİ ÖLÇEĞİ (ÖN TEST / SON TEST)</h2>
+      <p>Pomodoro ve Zaman Yönetimi Tasarım Materyalinin Etkinliğini Değerlendirme Formu</p>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; border:1px solid #cbd5e1; padding:8px 12px; border-radius:6px; background:#f8fafc; font-size:9.5pt; margin-bottom:10px;">
+      <span><strong>Öğrenci Rumuzu / No:</strong> ......................</span>
+      <span><strong>Sınıf:</strong> ..........</span>
+      <span><strong>Uygulama Türü:</strong> [ &nbsp; ] ÖN TEST (Uygulama Öncesi) &nbsp;&nbsp; [ &nbsp; ] SON TEST (3 Hafta Sonrası)</span>
+    </div>
+
+    <div class="section-title">BÖLÜM 1: ÇALIŞMA ALIŞKANLIĞI VE GÜNLÜK ODAKLANMA BİLGİLERİ</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:9.5pt; margin-bottom:10px;">
+      <div style="border:1px solid #cbd5e1; padding:8px; border-radius:4px;">
+        <strong>1. Günlük ortalama kesintisiz (telefon/mola olmadan) ders çalışma süreniz kaç dakikadır?</strong><br>
+        Yaklaşık: ................ dakika / gün
+      </div>
+      <div style="border:1px solid #cbd5e1; padding:8px; border-radius:4px;">
+        <strong>2. Ders çalışmaya başlarken yaşadığınız erteleme (masaya oturamama) sıklığı:</strong><br>
+        [ ] Çok Sık &nbsp; [ ] Bazen &nbsp; [ ] Nadiren &nbsp; [ ] Hiç
+      </div>
+    </div>
+
+    <div class="section-title">BÖLÜM 2: ZAMAN YÖNETİMİ İSTİKRARI VE SINAV KAYGISI MADDELERİ</div>
+    <p style="font-size:8.8pt; margin:0 0 6px 0;">
+      <strong>Puanlama:</strong> (1) Hiç Katılmıyorum &nbsp;|&nbsp; (2) Katılmıyorum &nbsp;|&nbsp; (3) Kararsızım &nbsp;|&nbsp; (4) Katılıyorum &nbsp;|&nbsp; (5) Tamamen Katılıyorum
+    </p>
+
+    <table class="scale-table">
+      <thead>
+        <tr>
+          <th style="width:28px;">No</th>
+          <th style="width:110px;">Alt Boyut</th>
+          <th style="text-align:left;">İfadeler</th>
+          <th style="width:32px;">1</th>
+          <th style="width:32px;">2</th>
+          <th style="width:32px;">3</th>
+          <th style="width:32px;">4</th>
+          <th style="width:32px;">5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td><strong>Zaman Yönetimi</strong></td>
+          <td>Ders çalışmaya başlamadan önce hangi konuya kaç dakika ayıracağımı planlarım.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">2</td>
+          <td><strong>Zaman Yönetimi</strong></td>
+          <td>Ders çalışırken dikkatimi dağıtan düşünceleri erteleyip konuya odaklanabilirim.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">3</td>
+          <td><strong>Zaman Yönetimi</strong></td>
+          <td>Çalışma ve mola sürelerimi belirli bir kurala göre düzenli şekilde uygularım.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">4</td>
+          <td><strong>Zaman Yönetimi</strong></td>
+          <td>Günlük hedeflediğim çalışma süresini ertelemeden tamamlarım.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">5</td>
+          <td><strong>Zaman Yönetimi</strong></td>
+          <td>Tamamladığım çalışma seanslarını somut olarak görmek motivasyonumu artırır.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">6</td>
+          <td><strong>Sınav Kaygısı</strong></td>
+          <td>Sınav konuları çok biriktiği için hiçbirini yetiştiremeyeceğim korkusu yaşıyorum.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">7</td>
+          <td><strong>Sınav Kaygısı</strong></td>
+          <td>Ders başına oturduğumda ya sınavda başarısız olursam düşüncesiyle geriliyorum.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">8</td>
+          <td><strong>Sınav Kaygısı</strong></td>
+          <td>Sınav yaklaştıkça kalp çarpıntısı, mide kasılması veya huzursuzluk hissediyorum.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">9</td>
+          <td><strong>Sınav Kaygısı</strong></td>
+          <td>Zamanı verimli kullanamadığım için gün sonunda yoğun suçluluk ve stres yaşıyorum.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">10</td>
+          <td><strong>Sınav Kaygısı</strong></td>
+          <td>Sınav esnasında süreyi yetiştirememe endişesiyle bildiğim soruları bile karıştırıyorum.</td>
+          <td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:12px; border:1px solid #cbd5e1; padding:8px 12px; background:#f8fafc; font-size:9pt; display:flex; justify-content:space-between;">
+      <span><strong>Değerlendirme Anahtarı (Proje Ekibi İçin):</strong></span>
+      <span>Zaman Yönetimi Puanı (1-5 Toplam): ....... / 25</span>
+      <span>Sınav Kaygısı Puanı (6-10 Toplam): ....... / 25</span>
+    </div>
+  </div>
+
+  <!-- SAYFA 3: SEÇENEK 2B İÇİN AKRAN ARABULUCULUĞU ÖRNEK OLAY VE BEN DİLİ KARTLARI -->
+  <div class="page">
+    <div class="header-box" style="border-bottom-color:#0f766e;">
+      <h2 style="color:#0f766e;">🤝 AKRAN ARABULUCULUĞU ÖRNEK OLAY & "BEN DİLİ" ÇÖZÜM KARTLARI</h2>
+      <p>Okul İçi Akran Çatışmalarını Barışçıl Çözme Tasarım Materyali (Bas-Kes Fuar Standı ve Eğitim Kartları)</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="task-card">
+        <h4>📌 SENARYO 1: Sosyal Medya Grubu Krizi</h4>
+        <p><strong>Olay:</strong> Sınıf WhatsApp grubunda bir öğrencinin izinsiz fotoğrafı espri amacıyla paylaşılır ve öğrenci çok öfkelenir.</p>
+        <p><strong>❌ Sen Dili (Çatışmayı Büyütür):</strong> "Hepiniz çok saygısızsınız, beni rezil etmeye çalışıyorsunuz!"</p>
+        <p><strong>✅ Ben Dili (Arabulucu Çözümü):</strong> "İznim olmadan fotoğrafımın paylaşılması beni üzdü ve rahatsız etti. Silinmesini ve bir daha sorulmasını rica ediyorum."</p>
+      </div>
+
+      <div class="task-card">
+        <h4>📌 SENARYO 2: Grup Ödevinde İş Bölümü</h4>
+        <p><strong>Olay:</strong> Proje ödevinde iki öğrenci tüm yükü çekerken diğer öğrenci kendi bölümünü zamanında getirmez.</p>
+        <p><strong>❌ Sen Dili:</strong> "Sen zaten hiçbir işi ciddiye almıyorsun, senin yüzünden düşük alacağız!"</p>
+        <p><strong>✅ Ben Dili:</strong> "Ödevin son güne kalması bizi endişelendiriyor. Görevleri bugün birlikte netleştirirsek zamanında yetiştirebiliriz."</p>
+      </div>
+
+      <div class="task-card">
+        <h4>📌 SENARYO 3: Teneffüste Oyun / Saha Paylaşımı</h4>
+        <p><strong>Olay:</strong> Basketbol/voleybol sahasını her teneffüs aynı grup kapattığı için diğer sınıfla tartışma çıkar.</p>
+        <p><strong>❌ Sen Dili:</strong> "Saha babanızın malı mı, hep siz oynuyorsunuz, çekilin!"</p>
+        <p><strong>✅ Ben Dili:</strong> "Biz de teneffüste oynamak istiyoruz. Sahanın kullanımını günlere bölüşmek veya karma maç yapmak iki taraf için de adil olur."</p>
+      </div>
+
+      <div class="task-card">
+        <h4>📌 SENARYO 4: Lakap Takma ve Şaka Sınırı</h4>
+        <p><strong>Olay:</strong> Bir öğrenci arkadaşına "Sadece şaka yapıyorum" diyerek hoşlanmadığı bir lakapla seslenmeye devam eder.</p>
+        <p><strong>❌ Sen Dili:</strong> "Çok kaba ve kırıcısın, bir daha benimle konuşma!"</p>
+        <p><strong>✅ Ben Dili:</strong> "Bana bu şekilde hitap edildiğinde kırılıyorum. Arkadaşlığımıza değer veriyorum ve bana kendi ismimle seslenmeni istiyorum."</p>
+      </div>
+
+      <div class="task-card">
+        <h4>📌 SENARYO 5: İzinsiz Eşya Kullanımı</h4>
+        <p><strong>Olay:</strong> Sıra arkadaşı, diğer öğrencinin kalemini/not defterini sormadan alır ve uçlarını kırık bırakır.</p>
+        <p><strong>❌ Sen Dili:</strong> "Eşyalarıma hep zarar veriyorsun, hırsız gibi izinsiz alıyorsun!"</p>
+        <p><strong>✅ Ben Dili:</strong> "Eşyalarımın bana sorulmadan alınması hoşuma gitmiyor. İhtiyacın olduğunda benden istersen memnuniyetle paylaşırım."</p>
+      </div>
+
+      <div class="task-card">
+        <h4>📌 5 ADIMDA AKRAN ARABULUCULUĞU PROTOKOLÜ</h4>
+        <p><strong>1. Kuralları Kabul Et:</strong> Söz kesmek, suçlamak ve hakaret etmek yok.</p>
+        <p><strong>2. Olayı Dinle:</strong> Her iki taraf sırayla "Ben Dili" kullanarak ne yaşadığını ve ne hissettiğini anlatır.</p>
+        <p><strong>3. Empati Aynası:</strong> Taraflar birbirinin ne hissettiğini kendi cümleleriyle özetler.</p>
+        <p><strong>4. Çözüm Havuzu:</strong> İki tarafı da mutlu edecek en az 2 çözüm önerisi üretilir.</p>
+        <p><strong>5. El Sıkışma ve Uzlaşı:</strong> Ortak karar seçilir ve uygulanır.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

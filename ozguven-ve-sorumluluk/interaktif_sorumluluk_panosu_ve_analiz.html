@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Dijital Sorumluluk Panosu Prototipi & Ön Test - Son Test Analizi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #065f46, #059669);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 { margin: 0; font-size: 1.35rem; }
+    .header p { margin: 4px 0 0 0; opacity: 0.92; font-size: 0.9rem; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-white { background: white; color: #065f46; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-green { background: #10b981; color: white; }
+    .btn-red { background: #ef4444; color: white; }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.08rem;
+      color: #065f46;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 850px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* DİJİTAL SORUMLULUK TAHTASI PROTOTİPİ */
+    .board-grid th, .board-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 7px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .board-grid th { background: #ecfdf5; color: #065f46; }
+    .day-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1.5px solid #94a3b8;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: bold;
+      color: #059669;
+    }
+    .day-btn.done {
+      background: #10b981;
+      color: white;
+      border-color: #059669;
+    }
+
+    /* İSTATİSTİK KARTLARI */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border-top: 4px solid #059669;
+    }
+    .stat-card .label { font-size: 0.78rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .stat-card .value { font-size: 1.55rem; font-weight: 800; color: #0f172a; margin: 6px 0 2px 0; }
+    .stat-card .sub { font-size: 0.8rem; color: #475569; }
+
+    .entry-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .entry-form label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; }
+    .entry-form input, .entry-form select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 260px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      text-align: center;
+    }
+    th { background: #f8fafc; color: #065f46; }
+    .report-box {
+      background: #ecfdf5;
+      border-left: 4px solid #059669;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>⛵ TÜBİTAK 4006-B "Yaparak Kazanılan Özgüven" Dijital Sorumluluk Panosu & Veri Analizi</h1>
+        <p>Fuar standında ziyaretçi aile ve öğrencilerin deneyimleyeceği interaktif sorumluluk matrisi ve 4 haftalık Ön Test – Son Test analizi</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn-white" onclick="loadSample()">🔄 Örnek Veri Yükle</button>
+        <button class="btn-amber" onclick="exportCSV()">📥 Excel (CSV) İndir</button>
+        <button class="btn-white" onclick="window.print()">🖨️ Raporu Yazdır</button>
+      </div>
+    </div>
+
+    <!-- ÜST BÖLÜM: CANLI TASARIM PROTOTİPİ -->
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>🌟 Canlı Prototip: Yaş Grubuna Göre İnteraktif Sorumluluk Tablosu</h2>
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+          <label style="font-weight:700; font-size:0.88rem;">Yaş Grubu Seçin:</label>
+          <select id="ageSelect" onchange="renderInteractiveBoard()" style="padding:7px 12px; border-radius:6px; border:1px solid #059669; font-weight:600;">
+            <option value="3-5">🟢 3 - 5 Yaş (Temel Öz-Bakım ve Küçük Ev Katkıları)</option>
+            <option value="6-9" selected>🔵 6 - 9 Yaş (Ev İçi Sorumluluk ve Bağımsızlık)</option>
+            <option value="10-14">🟠 10 - 14+ Yaş (Öz-Yönetim, Planlama ve Yaşam Becerisi)</option>
+          </select>
+        </div>
+        <table class="board-grid" id="interactiveBoard"></table>
+        <div style="margin-top:8px; font-size:0.84rem; color:#065f46; font-weight:600;" id="boardFeedback">
+          Kutucuklara tıklayarak haftalık görevleri tamamlayın!
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h2>💬 "Sorgulama Değil, Rehberlik" Ebeveyn İletişim Simülatörü</h2>
+        <p style="font-size:0.85rem; color:#475569; margin:0 0 10px 0;">
+          Fuar standında velilere ve öğrencilere <strong>Altın Kural 1 ve 2'yi</strong> göstermek için bir durum seçin:
+        </p>
+        <select id="simScenario" onchange="updateSim()" style="width:100%; padding:8px; border-radius:6px; border:1px solid #cbd5e1; margin-bottom:12px; font-size:0.88rem;">
+          <option value="0">Durum 1: Çocuk yatağını yamuk topladı veya bulaşığı eksik dizdi</option>
+          <option value="1">Durum 2: Çocuk o günkü görevini yapmayı unuttu</option>
+          <option value="2">Durum 3: Çocuk "Görevimi yaparsam bana ne alacaksın?" diye sordu</option>
+          <option value="3">Durum 4: Pazar kahvaltısında haftalık değerlendirme zamanı</option>
+        </select>
+        <div id="simOutput"></div>
+      </div>
+    </div>
+
+    <!-- İSTATİSTİK ÖZET KARTLARI -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Katılımcı Aile (N)</div>
+        <div class="value" id="stN">0</div>
+        <div class="sub">4 Haftalık Uygulama Grubu</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#2563eb;">
+        <div class="label">Bağımsız Sorumluluk (4-20)</div>
+        <div class="value" id="stResp">0 → 0</div>
+        <div class="sub" id="stRespSub">Ön Test vs Son Test Ortalaması</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#10b981;">
+        <div class="label">Öz-Yeterlilik & Özgüven (4-20)</div>
+        <div class="value" id="stConf">0 → 0</div>
+        <div class="sub" id="stConfSub">"Ben başarabiliyorum" algısı</div>
+      </div>
+      <div class="stat-card" style="border-top-color:#f59e0b;">
+        <div class="label">Günlük Ebeveyn Uyarı Sayısı</div>
+        <div class="value" id="stWarn">0 → 0 kez</div>
+        <div class="sub" id="stWarnSub">"Yaptın mı?" hatırlatmasındaki düşüş</div>
+      </div>
+    </div>
+
+    <!-- YENİ AİLE VERİSİ EKLEME -->
+    <div class="card">
+      <h2>➕ Aile Ön Test – Son Test Verisi Ekle</h2>
+      <div class="entry-form">
+        <div>
+          <label>Yaş Grubu</label>
+          <select id="inAge">
+            <option value="3-5 Yaş">3-5 Yaş</option>
+            <option value="6-9 Yaş" selected>6-9 Yaş</option>
+            <option value="10-14 Yaş">10-14 Yaş</option>
+          </select>
+        </div>
+        <div>
+          <label>Ön Test Sorumluluk (4-20)</label>
+          <input type="number" min="4" max="20" id="inPreR" value="9">
+        </div>
+        <div>
+          <label>Son Test Sorumluluk (4-20)</label>
+          <input type="number" min="4" max="20" id="inPostR" value="17">
+        </div>
+        <div>
+          <label>Ön Test Özgüven (4-20)</label>
+          <input type="number" min="4" max="20" id="inPreC" value="10">
+        </div>
+        <div>
+          <label>Son Test Özgüven (4-20)</label>
+          <input type="number" min="4" max="20" id="inPostC" value="18">
+        </div>
+        <div>
+          <label>Ön Test Günlük Uyarı</label>
+          <input type="number" min="0" max="25" id="inPreW" value="8">
+        </div>
+        <div>
+          <label>Son Test Günlük Uyarı</label>
+          <input type="number" min="0" max="25" id="inPostW" value="2">
+        </div>
+        <div>
+          <button class="btn-green" style="width:100%;" onclick="addRow()">+ Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAFİKLER -->
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <h2>📊 Grafik 1: Ön Test vs. Son Test Bağımsız Sorumluluk ve Özgüven Puanları (4-20)</h2>
+        <canvas id="scoreChart" width="540" height="260"></canvas>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h2>📉 Grafik 2: Ebeveynin Günlük "Yaptın mı?" Hatırlatma/Uyarı Sıklığı (Kez/Gün)</h2>
+        <canvas id="warnChart" width="540" height="260"></canvas>
+      </div>
+    </div>
+
+    <!-- OTOMATİK RAPOR -->
+    <div class="card">
+      <h2>📝 Poster İçin Otomatik Bilimsel Bulgu ve Sonuç Paragrafı</h2>
+      <div class="report-box" id="reportText"></div>
+    </div>
+
+    <!-- TABLO -->
+    <div class="card">
+      <h2>📋 4 Haftalık Aile Uygulaması Veri Tablosu</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Aile No</th>
+              <th>Yaş Grubu</th>
+              <th>Ön Test Sorumluluk</th>
+              <th>Son Test Sorumluluk</th>
+              <th>Ön Test Özgüven</th>
+              <th>Son Test Özgüven</th>
+              <th>Ön Test Günlük Uyarı</th>
+              <th>Son Test Günlük Uyarı</th>
+              <th>Sil</th>
+            </tr>
+          </thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tasksByAge = {
+      '3-5': [
+        'Sabah yatağımı düzeltmeye çalışmak',
+        'Dişlerimi fırçalamak, elimi-yüzümü yıkamak',
+        'Sofra için peçete ve kaşıkları dağıtmak',
+        'Oyuncaklarımı toplamak, kirliyi sepete atmak',
+        'Günlük boyama/çizim görevimi tamamlamak'
+      ],
+      '6-9': [
+        'Okul çantamı ve kıyafetimi akşamdan hazırlamak',
+        'Tam bağımsız kişisel bakım ve diş fırçalama',
+        'Sofrayı kurmaya ve bulaşık makinesine yardım',
+        'Evin Geri Dönüşüm Sorumlusu görevini yapmak',
+        'Odamı ve ortak yaşam alanını düzenli tutmak'
+      ],
+      '10-14': [
+        'Sabah kendi alarmımla uyanıp okula hazırlanmak',
+        'Haftalık ödev/çalışma planımı hatırlatmasız yapmak',
+        'Sofra hazırlığı ve kendi kıyafetlerimi katlamak',
+        'Evdeki enerji/su tasarrufu ve geri dönüşüm takibi',
+        'Kardeş desteği veya ev alışverişine katkı sunmak'
+      ]
+    };
+
+    const scenarios = [
+      {
+        wrong: '❌ Yanlış Yaklaşım (Kusur Arama): "Bu yatağı nasıl toplamışsın, çarşaf yamuk olmuş! Çekil ben düzelteyim." (Sonuç: Çocuk "Ben beceremiyorum" diyerek denemeyi bırakır).',
+        right: '✅ Altın Kural (Hata Yapma Özgürlüğü): "Yatağını kendi başına toplamak için gösterdiğin çaba harika! Önemli olan kusursuz olması değil, senin kendi işinin kaptanı olman."'
+      },
+      {
+        wrong: '❌ Yanlış Yaklaşım (Sorgulama & Suçlama): "Yine mi oyuncaklarını toplamadın? Kaç kere söyleyeceğim, hadi çabuk ol!"',
+        right: '✅ Altın Kural (Sorgulama Değil, Rehberlik): "Bugünkü görevlerde ne durumdayız? Bu görevde nerede zorlandın, bir sonraki sefer bunu nasıl daha kolay hale getirebiliriz?"'
+      },
+      {
+        wrong: '❌ Yanlış Yaklaşım (Ödül/Ceza Ticareti): "Bulaşıkları dizersen sana çikolata/tablet vereceğim, dizmezsen hafta sonu dışarı çıkmak yok!"',
+        right: '✅ Altın Kural (İçsel Motivasyon): "Bu ev hepimizin gemisi. Görevlerimizi ödül için değil, ailemize katkı sağlamak ve kendi başımıza başarma gücümüzü görmek için yapıyoruz."'
+      },
+      {
+        wrong: '❌ Yanlış Yaklaşım: Hafta boyunca sadece eksikleri sayıp çocuğu eleştirmek.',
+        right: '✅ Altın Kural (Pazar Günü Söyleşisi): "Bu hafta sofraya ve geri dönüşüme katkın bizi çok mutlu etti, teşekkür ederiz! Yeni hafta için tabloyu birlikte sıfırlayalım, değiştirmek istediğin bir görev var mı?"'
+      }
+    ];
+
+    function renderInteractiveBoard() {
+      const age = document.getElementById('ageSelect').value;
+      const list = tasksByAge[age];
+      const days = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum'];
+      let html = `<thead><tr><th style="text-align:left;">Görevler (${age} Yaş)</th>${days.map(d => `<th>${d}</th>`).join('')}</tr></thead><tbody>`;
+      list.forEach((t, rIdx) => {
+        html += `<tr><td style="text-align:left;">${t}</td>`;
+        days.forEach((_, dIdx) => {
+          html += `<td><button class="day-btn" onclick="toggleCheck(this)">✓</button></td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody>`;
+      document.getElementById('interactiveBoard').innerHTML = html;
+      updateBoardCount();
+    }
+
+    function toggleCheck(btn) {
+      btn.classList.toggle('done');
+      updateBoardCount();
+    }
+
+    function updateBoardCount() {
+      const done = document.querySelectorAll('.day-btn.done').length;
+      document.getElementById('boardFeedback').textContent = `🌟 Bu hafta tamamlanan sorumluluk adımı: ${done} ("Ben başarabiliyorum!" öz-yeterlilik puanı artıyor)`;
+    }
+
+    function updateSim() {
+      const idx = parseInt(document.getElementById('simScenario').value, 10);
+      const s = scenarios[idx];
+      document.getElementById('simOutput').innerHTML = `
+        <div style="background:#fef2f2; border-left:4px solid #ef4444; padding:10px; border-radius:6px; font-size:0.86rem; margin-bottom:10px;">
+          ${s.wrong}
+        </div>
+        <div style="background:#ecfdf5; border-left:4px solid #10b981; padding:10px; border-radius:6px; font-size:0.86rem;">
+          ${s.right}
+        </div>
+      `;
+    }
+
+    let rows = [];
+    const sampleRows = [
+      { age: '3-5 Yaş', preR: 8,  postR: 16, preC: 9,  postC: 17, preW: 9, postW: 2 },
+      { age: '3-5 Yaş', preR: 7,  postR: 15, preC: 8,  postC: 16, preW: 10, postW: 3 },
+      { age: '6-9 Yaş', preR: 9,  postR: 18, preC: 10, postC: 19, preW: 8, postW: 1 },
+      { age: '6-9 Yaş', preR: 10, postR: 17, preC: 11, postC: 18, preW: 7, postW: 2 },
+      { age: '6-9 Yaş', preR: 8,  postR: 17, preC: 9,  postC: 18, preW: 9, postW: 2 },
+      { age: '6-9 Yaş', preR: 11, postR: 19, preC: 12, postC: 19, preW: 6, postW: 1 },
+      { age: '10-14 Yaş', preR: 9, postR: 17, preC: 10, postC: 18, preW: 8, postW: 2 },
+      { age: '10-14 Yaş', preR: 8, postR: 16, preC: 9,  postC: 17, preW: 9, postW: 2 },
+      { age: '3-5 Yaş', preR: 9,  postR: 16, preC: 10, postC: 17, preW: 7, postW: 2 },
+      { age: '6-9 Yaş', preR: 9,  postR: 18, preC: 10, postC: 19, preW: 8, postW: 1 }
+    ];
+
+    function avg(arr) {
+      return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+    }
+
+    function addRow() {
+      rows.push({
+        age: document.getElementById('inAge').value,
+        preR: parseFloat(document.getElementById('inPreR').value) || 4,
+        postR: parseFloat(document.getElementById('inPostR').value) || 4,
+        preC: parseFloat(document.getElementById('inPreC').value) || 4,
+        postC: parseFloat(document.getElementById('inPostC').value) || 4,
+        preW: parseFloat(document.getElementById('inPreW').value) || 0,
+        postW: parseFloat(document.getElementById('inPostW').value) || 0
+      });
+      renderAll();
+    }
+
+    function delRow(i) {
+      rows.splice(i, 1);
+      renderAll();
+    }
+
+    function loadSample() {
+      rows = JSON.parse(JSON.stringify(sampleRows));
+      renderAll();
+    }
+
+    function renderAll() {
+      const tb = document.getElementById('tBody');
+      tb.innerHTML = '';
+      rows.forEach((r, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>AİLE-${i + 1}</td>
+          <td>${r.age}</td>
+          <td>${r.preR}</td>
+          <td style="color:#059669; font-weight:700;">${r.postR}</td>
+          <td>${r.preC}</td>
+          <td style="color:#2563eb; font-weight:700;">${r.postC}</td>
+          <td>${r.preW} kez</td>
+          <td style="color:#16a34a; font-weight:700;">${r.postW} kez</td>
+          <td><button class="btn-red" style="padding:4px 8px; font-size:0.75rem;" onclick="delRow(${i})">Sil</button></td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      const n = rows.length;
+      document.getElementById('stN').textContent = n;
+      if (!n) return;
+
+      const mPreR = avg(rows.map(r => r.preR));
+      const mPostR = avg(rows.map(r => r.postR));
+      const mPreC = avg(rows.map(r => r.preC));
+      const mPostC = avg(rows.map(r => r.postC));
+      const mPreW = avg(rows.map(r => r.preW));
+      const mPostW = avg(rows.map(r => r.postW));
+
+      const pctR = (((mPostR - mPreR) / mPreR) * 100).toFixed(0);
+      const pctC = (((mPostC - mPreC) / mPreC) * 100).toFixed(0);
+      const pctW = (((mPreW - mPostW) / mPreW) * 100).toFixed(0);
+
+      document.getElementById('stResp').textContent = `${mPreR.toFixed(1)} → ${mPostR.toFixed(1)}`;
+      document.getElementById('stRespSub').textContent = `Bağımsız sorumlulukta %${pctR} artış`;
+      document.getElementById('stConf').textContent = `${mPreC.toFixed(1)} → ${mPostC.toFixed(1)}`;
+      document.getElementById('stConfSub').textContent = `Öz-yeterlilik puanında %${pctC} artış`;
+      document.getElementById('stWarn').textContent = `${mPreW.toFixed(1)} → ${mPostW.toFixed(1)} kez`;
+      document.getElementById('stWarnSub').textContent = `Ebeveyn uyarı sıklığında %${pctW} düşüş`;
+
+      drawScoreChart(mPreR, mPostR, mPreC, mPostC);
+      drawWarnChart(mPreW, mPostW);
+
+      document.getElementById('reportText').innerHTML = `
+        <strong>DENEYSEL BULGU ÖZETİ (Postere Yapıştırılabilir):</strong> Araştırmamıza katılan <strong>N=${n}</strong> ailede 4 hafta boyunca ödül ve ceza kullanılmadan <em>"Haftalık Sorumluluk Tablosu ve Pazar Söyleşisi Modeli"</em> uygulanmıştır. Uygulama öncesinde (Ön Test) çocukların hatırlatmasız <strong>Bağımsız Sorumluluk</strong> puan ortalaması <strong>${mPreR.toFixed(1)}</strong> iken, 4. hafta sonunda (Son Test) <strong>%${pctR} artışla ${mPostR.toFixed(1)}</strong>'ye yükselmiştir. Çocukların yeni görevleri deneme cesareti ve <strong>Öz-Yeterlilik ("Ben başarabiliyorum")</strong> puan ortalaması <strong>${mPreC.toFixed(1)}</strong>'den <strong>%${pctC} artışla ${mPostC.toFixed(1)}</strong>'e ulaşmıştır. Aynı süreçte ebeveynlerin evde her gün <em>"Yaptın mı? Hadi çabuk ol!"</em> şeklindeki hatırlatma/uyarı sıklığı günde <strong>${mPreW.toFixed(1)} kezden %${pctW} azalarak ${mPostW.toFixed(1)} keze</strong> düşmüştür.
+      `;
+    }
+
+    function drawScoreChart(preR, postR, preC, postC) {
+      const c = document.getElementById('scoreChart');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const padL = 45, padB = 40, padT = 30, h = c.height - padT - padB;
+
+      for (let v = 0; v <= 20; v += 5) {
+        const y = padT + h - (v / 20) * h;
+        ctx.fillStyle = '#64748b'; ctx.font = '11px Segoe UI';
+        ctx.fillText(v, 18, y + 4);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(c.width - 20, y); ctx.stroke();
+      }
+
+      const bars = [
+        { label: 'Sorumluluk (Ön Test)', val: preR, col: '#94a3b8', x: 80 },
+        { label: 'Sorumluluk (Son Test)', val: postR, col: '#059669', x: 175 },
+        { label: 'Özgüven (Ön Test)', val: preC, col: '#93c5fd', x: 305 },
+        { label: 'Özgüven (Son Test)', val: postC, col: '#2563eb', x: 400 }
+      ];
+
+      bars.forEach(b => {
+        const bh = (b.val / 20) * h;
+        ctx.fillStyle = b.col;
+        ctx.fillRect(b.x, padT + h - bh, 55, bh);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Segoe UI';
+        ctx.fillText(b.val.toFixed(1), b.x + 14, padT + h - bh - 6);
+        ctx.font = '10.5px Segoe UI';
+        ctx.fillText(b.label, b.x - 16, padT + h + 20);
+      });
+    }
+
+    function drawWarnChart(preW, postW) {
+      const c = document.getElementById('warnChart');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const maxV = Math.max(12, Math.ceil(preW + 2));
+      const padT = 30, padB = 40, h = c.height - padT - padB;
+
+      const items = [
+        { label: 'Uygulama Öncesi (Ön Test)', val: preW, col: '#ef4444', x: 120 },
+        { label: '4 Hafta Sonrası (Son Test)', val: postW, col: '#10b981', x: 310 }
+      ];
+
+      items.forEach(it => {
+        const bh = (it.val / maxV) * h;
+        ctx.fillStyle = it.col;
+        ctx.fillRect(it.x, padT + h - bh, 85, bh);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px Segoe UI';
+        ctx.fillText(it.val.toFixed(1) + ' kez/gün', it.x + 6, padT + h - bh - 8);
+        ctx.font = '12px Segoe UI';
+        ctx.fillText(it.label, it.x - 24, padT + h + 22);
+      });
+    }
+
+    function exportCSV() {
+      let csv = '\uFEFFAile_No;Yas_Grubu;On_Test_Sorumluluk;Son_Test_Sorumluluk;On_Test_Ozguven;Son_Test_Ozguven;On_Test_Gunluk_Uyari;Son_Test_Gunluk_Uyari\n';
+      rows.forEach((r, i) => {
+        csv += `AILE-${i + 1};${r.age};${r.preR};${r.postR};${r.preC};${r.postC};${r.preW};${r.postW}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tubitak_4006b_ozguven_sorumluluk_verileri.csv';
+      a.click();
+    }
+
+    window.onload = () => {
+      renderInteractiveBoard();
+      updateSim();
+      loadSample();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>TÜBİTAK 4006-B Yazdırılabilir Kariyer Anketi, Onam ve Kariyer Keşif Kutusu Kartları</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+    .no-print-bar {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .no-print-bar button {
+      background: #0d9488;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: white;
+      padding: 13mm;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      page-break-after: always;
+    }
+    .header-box {
+      border-bottom: 3px solid #0f766e;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .header-box h2 {
+      margin: 0;
+      font-size: 13pt;
+      color: #115e59;
+      text-transform: uppercase;
+    }
+    .header-box p {
+      margin: 4px 0 0 0;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+    .section-title {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      padding: 5px 10px;
+      font-weight: 700;
+      font-size: 10pt;
+      margin: 10px 0 8px 0;
+      color: #115e59;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 9.3pt;
+      margin-bottom: 10px;
+    }
+    .form-item {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      border-radius: 4px;
+    }
+    .form-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+    table.scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2pt;
+      margin-top: 6px;
+    }
+    table.scale-table th, table.scale-table td {
+      border: 1px solid #94a3b8;
+      padding: 5.5px 8px;
+    }
+    table.scale-table th {
+      background: #f8fafc;
+      text-align: center;
+      font-weight: 700;
+    }
+    table.scale-table td.center {
+      text-align: center;
+      width: 32px;
+      font-size: 10.5pt;
+    }
+    .consent-slip {
+      border: 2px dashed #64748b;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 10pt;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .career-card {
+      border: 2px dashed #0f766e;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f0fdfa;
+    }
+    .career-card h4 {
+      margin: 0 0 6px 0;
+      color: #0f766e;
+      font-size: 10.5pt;
+      border-bottom: 1px solid #99f6e4;
+      padding-bottom: 4px;
+    }
+    .career-card p {
+      margin: 0 0 5px 0;
+      font-size: 9pt;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .no-print-bar { display: none; }
+      .page { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div>
+      <strong>TÜBİTAK 4006-B 3. Proje Baskı Paketi:</strong> Sayfa 1: Kariyer & Geleceğin Meslekleri Ölçeği | Sayfa 2: Veli Onam | Sayfa 3: Kariyer Keşif Kutusu Kartları
+    </div>
+    <button onclick="window.print()">🖨️ Yazdır / PDF Kaydet (Ctrl+P)</button>
+  </div>
+
+  <!-- SAYFA 1: ÖĞRENCİ VERİ TOPLAMA VE ÖLÇEK FORMU -->
+  <div class="page">
+    <div class="header-box">
+      <h2>TÜBİTAK 4006-B GELECEĞİN MESLEKLERİ FARKINDALIĞI VE KARİYER KARARSIZLIĞI FORMU</h2>
+      <p>Kariyer Bilinci, Yapay Zekâ Çağı Meslek Algısı ve Meslek Seçimi Kararlılığı Araştırması</p>
+    </div>
+
+    <p style="font-size: 8.8pt; margin: 0 0 8px 0; color: #334155;">
+      <strong>Sevgili Öğrenci,</strong> Bu form TÜBİTAK 4006-B Bilim Fuarı projesi kapsamında hazırlanmıştır. İsim yazmanıza gerek yoktur. Yanıtlarınız bilimsel olarak değerlendirilecektir. Teşekkür ederiz.
+    </p>
+
+    <div class="section-title">BÖLÜM 1: KİŞİSEL BİLGİ VE MESLEKİ EĞİLİM FORMU</div>
+    <div class="form-grid">
+      <div class="form-item">
+        <strong>1. Sınıf Düzeyiniz ve Cinsiyetiniz:</strong>
+        Sınıf: [ ] 9  [ ] 10  [ ] 11  [ ] 12 &nbsp;|&nbsp; [ ] Kız  [ ] Erkek
+      </div>
+      <div class="form-item">
+        <strong>2. Şu an hedeflediğiniz meslek grubu hangisine daha yakın?</strong>
+        [ ] Geleneksel Meslekler (Doktor, Avukat, Öğretmen vb.)<br>
+        [ ] Geleceğin Meslekleri (Yapay Zekâ, Veri, Siber, Yeşil Enerji)<br>
+        [ ] Henüz hiçbir fikrim yok / Kararsızım
+      </div>
+      <div class="form-item">
+        <strong>3. Meslek seçiminizi etkileyen EN ÖNEMLİ faktör nedir?</strong>
+        [ ] Kendi ilgi ve yeteneklerim &nbsp; [ ] Ailemin isteği<br>
+        [ ] Maaş / İş garantisi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ ] Sınav puanım neye yeterse
+      </div>
+      <div class="form-item">
+        <strong>4. Baskın Yetenek / İlgi Tipiniz (Kendinize en yakın olan):</strong>
+        [ ] Teknik/Uygulama &nbsp; [ ] Bilim/Araştırma &nbsp; [ ] Sanat/Tasarım<br>
+        [ ] Sosyal/İletişim &nbsp;&nbsp;&nbsp; [ ] Girişim/Liderlik &nbsp; [ ] Veri/Düzen
+      </div>
+    </div>
+
+    <div class="section-title">BÖLÜM 2: GELECEĞİN MESLEKLERİ FARKINDALIĞI VE KARİYER KARARSIZLIĞI ÖLÇEĞİ</div>
+    <p style="font-size: 8.5pt; margin: 0 0 4px 0;">
+      <strong>Puanlama:</strong> (1) Hiç Katılmıyorum &nbsp;|&nbsp; (2) Katılmıyorum &nbsp;|&nbsp; (3) Kararsızım &nbsp;|&nbsp; (4) Katılıyorum &nbsp;|&nbsp; (5) Tamamen Katılıyorum
+    </p>
+
+    <table class="scale-table">
+      <thead>
+        <tr>
+          <th style="width: 26px;">No</th>
+          <th style="width: 115px;">Alt Boyut</th>
+          <th style="text-align: left;">İfadeler</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td><strong>Kariyer Farkındalığı</strong></td>
+          <td>Hangi konularda yetenekli olduğumu ve hangi çalışma ortamlarının bana uygun olduğunu biliyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td><strong>Kariyer Farkındalığı</strong></td>
+          <td>Yapay zekâ ve dijitalleşmeyle ortaya çıkan yeni nesil meslekler hakkında bilgi sahibiyim.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td><strong>Kariyer Farkındalığı</strong></td>
+          <td>İlgi duyduğum mesleğin gelecek 10 yıl içinde nasıl dönüşeceğini araştırıyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td><strong>Kariyer Farkındalığı</strong></td>
+          <td>Meslek seçerken sadece popülerliğine değil, kendi kişilik özelliklerime uyumuna dikkat ederim.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td><strong>Kariyer Farkındalığı</strong></td>
+          <td>Seçeceğim meslekte başarılı olmak için hangi dijital ve sosyal becerileri geliştirmem gerektiğini biliyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td><strong>Kariyer Farkındalığı</strong></td>
+          <td>Geleneksel bir meslek seçsem bile o alanı teknoloji ve yapay zekâ araçlarıyla birleştirebilirim.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">7</td>
+          <td><strong>Kariyer Kararsızlığı</strong></td>
+          <td>Gelecekte hangi mesleği seçeceğim konusunda kafam çok karışık ve sürekli fikir değiştiriyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">8</td>
+          <td><strong>Kariyer Kararsızlığı</strong></td>
+          <td>Yapay zekâ ve robotların gelecekte seçeceğim mesleği ortadan kaldıracağından endişe duyuyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">9</td>
+          <td><strong>Kariyer Kararsızlığı</strong></td>
+          <td>Yeteneklerimin hangi mesleğe uygun olduğunu bilmediğim için hedef belirleyemiyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">10</td>
+          <td><strong>Kariyer Kararsızlığı</strong></td>
+          <td>Ailemin istediği meslek ile kendi hayalimdeki meslek arasında sıkışıp kalmış hissediyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">11</td>
+          <td><strong>Kariyer Kararsızlığı</strong></td>
+          <td>Yanlış bölüm veya meslek seçip gelecekte mutsuz ya da işsiz kalma korkusu motivasyonumu düşürüyor.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+        <tr>
+          <td class="center">12</td>
+          <td><strong>Kariyer Kararsızlığı</strong></td>
+          <td>Bildiğim meslek sayısı çok az olduğu için tercihlerimi sadece birkaç popüler bölümle sınırlıyorum.</td>
+          <td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td><td class="center">○</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 8px; border: 1px solid #cbd5e1; padding: 6px 10px; font-size: 8.5pt; background: #f8fafc; display: flex; justify-content: space-between;">
+      <span><strong>Proje Ekibi Kodlama Alanı:</strong> Anket No: ........</span>
+      <span>Farkındalık Puanı (1-6 Toplam): ...... / 30</span>
+      <span>Kariyer Kararsızlığı Puanı (7-12 Toplam): ...... / 30</span>
+    </div>
+  </div>
+
+  <!-- SAYFA 2: VELİ ONAM FORMU (2 ADET KESİLEBİLİR) -->
+  <div class="page">
+    <div class="consent-slip">
+      <div class="header-box">
+        <h2>VELİ İZİN (ONAM) VE BİLGİLENDİRME FORMU</h2>
+        <p>TÜBİTAK 4006-B Bilim Fuarı — Kariyer Bilinci ve Meslek Seçimi Araştırma/Tasarım Projesi</p>
+      </div>
+      <p><strong>Sayın Veli,</strong></p>
+      <p>
+        Okulumuz Rehberlik ve Psikolojik Danışmanlık Servisi danışmanlığında yürütülen TÜBİTAK 4006-B Bilim Fuarı projesi kapsamında, öğrencilerimizin kariyer farkındalıklarını, geleceğin mesleklerine yönelik algılarını ve meslek seçimi süreçlerini incelemek amacıyla bilimsel bir çalışma yapılacaktır.
+      </p>
+      <ul>
+        <li>Çalışma gönüllülük esasına dayalıdır ve öğrenci isim/kimlik bilgisi sorulmayacaktır.</li>
+        <li>Veriler yalnızca bilimsel proje istatistiklerinde toplu olarak kullanılacaktır.</li>
+      </ul>
+      <p>
+        Velisi bulunduğum <strong>................</strong> sınıfı öğrencisi <strong>............................................................</strong>'nın bu çalışmaya katılmasına:
+      </p>
+      <p style="font-weight: bold; margin: 12px 0;">
+        [ &nbsp; ] İzin veriyorum. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] İzin vermiyorum.
+      </p>
+      <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+        <span><strong>Tarih:</strong> .... / .... / 202..</span>
+        <span><strong>Veli Adı-Soyadı ve İmzası:</strong> ....................................................</span>
+      </div>
+    </div>
+
+    <div style="text-align: center; color: #94a3b8; font-size: 9pt; margin: 14px 0;">✂️ ------------------------------------------------ KESME ÇİZGİSİ ------------------------------------------------ ✂️</div>
+
+    <div class="consent-slip">
+      <div class="header-box">
+        <h2>VELİ İZİN (ONAM) VE BİLGİLENDİRME FORMU</h2>
+        <p>TÜBİTAK 4006-B Bilim Fuarı — Kariyer Bilinci ve Meslek Seçimi Araştırma/Tasarım Projesi</p>
+      </div>
+      <p><strong>Sayın Veli,</strong></p>
+      <p>
+        Okulumuz Rehberlik ve Psikolojik Danışmanlık Servisi danışmanlığında yürütülen TÜBİTAK 4006-B Bilim Fuarı projesi kapsamında, öğrencilerimizin kariyer farkındalıklarını, geleceğin mesleklerine yönelik algılarını ve meslek seçimi süreçlerini incelemek amacıyla bilimsel bir çalışma yapılacaktır.
+      </p>
+      <ul>
+        <li>Çalışma gönüllülük esasına dayalıdır ve öğrenci isim/kimlik bilgisi sorulmayacaktır.</li>
+        <li>Veriler yalnızca bilimsel proje istatistiklerinde toplu olarak kullanılacaktır.</li>
+      </ul>
+      <p>
+        Velisi bulunduğum <strong>................</strong> sınıfı öğrencisi <strong>............................................................</strong>'nın bu çalışmaya katılmasına:
+      </p>
+      <p style="font-weight: bold; margin: 12px 0;">
+        [ &nbsp; ] İzin veriyorum. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ &nbsp; ] İzin vermiyorum.
+      </p>
+      <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+        <span><strong>Tarih:</strong> .... / .... / 202..</span>
+        <span><strong>Veli Adı-Soyadı ve İmzası:</strong> ....................................................</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAYFA 3: TASARIM MATERYALİ — BAS-KES "KARİYER KEŞİF KUTUSU (RIASEC + 2030 GELECEK MESLEKLERİ)" KARTLARI -->
+  <div class="page">
+    <div class="header-box">
+      <h2>🧭 KARİYER KEŞİF KUTUSU: HOLLAND (RIASEC) + 2030 GELECEĞİN MESLEKLERİ KARTLARI</h2>
+      <p>Tasarım Projesi Fiziksel Kutu Materyali — Kesilerek Keşif Kutusuna Konulacak ve Stand Ziyaretçilerine Sunulacak Eşleştirme Kartları</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="career-card">
+        <h4>🛠️ TİP 1: GERÇEKÇİ / UYGULAMACI (REALISTIC)</h4>
+        <p><strong>Baskın Özelliklerin:</strong> Makinelerle, araç-gereçlerle, doğayla veya elektronik sistemlerle somut üretim yapmayı seversin.</p>
+        <p><strong>🏛️ Geleneksel Karşılığı:</strong> Makine Mühendisi, Elektrik-Elektronik Müh., Ziraat Mühendisi, Pilot</p>
+        <p><strong>🚀 2030 Geleceğin Meslekleri:</strong><br>
+          • Otonom Sistemler ve Robotik Mühendisi<br>
+          • Akıllı Tarım ve Dron Filosu Operatörü<br>
+          • Yenilenebilir Enerji ve Yeşil Hidrojen Uzmanı<br>
+          • 3B Biyo-Baskı ve Akıllı Üretim Uzmanı
+        </p>
+      </div>
+
+      <div class="career-card">
+        <h4>🔬 TİP 2: ARAŞTIRMACI / ANALİTİK (INVESTIGATIVE)</h4>
+        <p><strong>Baskın Özelliklerin:</strong> Meraklısın; karmaşık problemleri çözmeyi, deney yapmayı, kod ve veri analiz etmeyi seversin.</p>
+        <p><strong>🏛️ Geleneksel Karşılığı:</strong> Doktor, Eczacı, Biyolog, Matematikçi, Yazılım Mühendisi</p>
+        <p><strong>🚀 2030 Geleceğin Meslekleri:</strong><br>
+          • Yapay Zekâ ve Derin Öğrenme Mühendisi<br>
+          • Biyoenformatik ve Genetik Veri Tasarımcısı<br>
+          • Nöroteknoloji ve Beyin-Bilgisayar Arayüzü Uzmanı<br>
+          • İklim Değişikliği Modelleme Analisti
+        </p>
+      </div>
+
+      <div class="career-card">
+        <h4>🎨 TİP 3: SANATÇI / YARATICI (ARTISTIC)</h4>
+        <p><strong>Baskın Özelliklerin:</strong> Hayal gücün yüksek; kalıpların dışına çıkmayı, görsel/işitsel tasarım ve hikâye kurgulamayı seversin.</p>
+        <p><strong>🏛️ Geleneksel Karşılığı:</strong> Mimar, Grafik Tasarımcı, Yazar, Yönetmen, İç Mimar</p>
+        <p><strong>🚀 2030 Geleceğin Meslekleri:</strong><br>
+          • XR / Artırılmış Gerçeklik ve Evren Tasarımcısı<br>
+          • Kullanıcı Deneyimi (UI/UX) ve Etkileşim Mimarı<br>
+          • Dijital Oyun Dünyası ve Karakter Tasarımcısı<br>
+          • Üretken Yapay Zekâ Kreatif Direktörü
+        </p>
+      </div>
+
+      <div class="career-card">
+        <h4>🤝 TİP 4: SOSYAL / EMPATİK (SOCIAL)</h4>
+        <p><strong>Baskın Özelliklerin:</strong> İnsanlarla iletişim kurmayı, dinlemeyi, öğretmeyi, yardımlaşmayı ve duyguları anlamayı seversin.</p>
+        <p><strong>🏛️ Geleneksel Karşılığı:</strong> Psikolojik Danışman, Öğretmen, Sosyal Hizmet Uzmanı, Hemşire</p>
+        <p><strong>🚀 2030 Geleceğin Meslekleri:</strong><br>
+          • Dijital Refah (Well-being) ve Ekran Dengesi Danışmanı<br>
+          • Yapay Zekâ Destekli Kişiselleştirilmiş Öğrenme Tasarımcısı<br>
+          • İnsan-Makine İş Birliği ve Kültür Koçu<br>
+          • Aktif Yaşlanma ve Gerontoloji Danışmanı
+        </p>
+      </div>
+
+      <div class="career-card">
+        <h4>📈 TİP 5: GİRİŞİMCİ / LİDER (ENTERPRISING)</h4>
+        <p><strong>Baskın Özelliklerin:</strong> İkna kabiliyetin yüksek; ekip yönetmeyi, strateji kurmayı, proje başlatmayı ve söz söylemeyi seversin.</p>
+        <p><strong>🏛️ Geleneksel Karşılığı:</strong> Avukat, İşletmeci, Uluslararası İlişkiler, Pazarlama Yöneticisi</p>
+        <p><strong>🚀 2030 Geleceğin Meslekleri:</strong><br>
+          • Yapay Zekâ Etiği ve Bilişim Hukuku Uzmanı<br>
+          • Sürdürülebilirlik (ESG) ve Karbon Ekonomisi Yöneticisi<br>
+          • Dijital Ürün ve Büyüme (Growth) Stratejisti<br>
+          • Teknoloji Girişimciliği (Start-up) Kurucusu
+        </p>
+      </div>
+
+      <div class="career-card">
+        <h4>🔐 TİP 6: GELENEKSEL / SİSTEMATİK (CONVENTIONAL)</h4>
+        <p><strong>Baskın Özelliklerin:</strong> Planlı, dikkatli ve kurallara bağlısın; verileri sınıflandırmayı, sistem güvenliğini ve finansal düzeni seversin.</p>
+        <p><strong>🏛️ Geleneksel Karşılığı:</strong> Mali Müşavir, Bankacı, İstatistikçi, Kamu Yöneticisi</p>
+        <p><strong>🚀 2030 Geleceğin Meslekleri:</strong><br>
+          • Siber Güvenlik ve Adli Bilişim Uzmanı<br>
+          • FinTech ve Dijital Varlık / Blokzincir Denetçisi<br>
+          • Büyük Veri (Big Data) Kalite ve Gizlilik Yöneticisi<br>
+          • Akıllı Tedarik Zinciri ve Otomasyon Denetçisi
+        </p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
